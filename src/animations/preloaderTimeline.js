@@ -10,7 +10,7 @@ export const PRELOADER_DURATION_SECONDS = 3.2;
  * Phase 2 (0.60s - 1.15s): Modular Kitchen Assembly & Center Convergence
  * Phase 3 (0.85s - 1.35s): Original Black Stick KH Monogram Assembly
  * Phase 4 (1.20s - 1.80s): Complete Kraft Homes Brand Reveal
- * Phase 5 (1.80s - 2.30s): Cinematic Cabinet-Door Opening -> Website Hero
+ * Phase 5 (1.65s - 2.34s): Cabinet-Door Opening & Hero Handoff
  */
 export function createPreloaderTimeline({
   root,
@@ -230,42 +230,31 @@ export function createPreloaderTimeline({
     );
 
   // ------------------------------------------------------------------
-  // PHASE 5 (1.80s - 2.30s): Cinematic Cabinet-Door Opening -> Hero
+  // PHASE 5 (1.65s - 2.34s): Cabinet-Door Opening & Hero Handoff
   // ------------------------------------------------------------------
-  tl.addLabel('exit', 1.80).to(
-    q('.kh-logo-stage'),
-    {
-      opacity: 0,
-      scale: 0.96,
-      duration: 0.24,
-      ease: 'power2.in',
-    },
-    1.78
-  )
-    .call(() => {
-      if (typeof onStartHeroReveal === 'function') {
-        onStartHeroReveal();
-      }
-    }, null, 1.82)
+  tl.addLabel('exit', 1.65)
+    // Give the hero a frame to start its entrance while the doors still cover it.
+    .call(onStartHeroReveal, null, 1.66)
+    .to(q('.kh-preloader-skip'), { autoAlpha: 0, duration: 0.2, ease: 'power1.out' }, 'exit')
+    .to(
+      q('.kh-logo-stage'),
+      { opacity: 0, scale: 0.96, duration: 0.24, ease: 'sine.inOut' },
+      1.78
+    )
     .to(
       q('.kh-preloader-door-left'),
-      {
-        xPercent: -102,
-        rotateY: 14,
-        duration: 0.52,
-        ease: 'expo.inOut',
-      },
-      1.82
+      { xPercent: -102, duration: 0.56, ease: 'sine.inOut' },
+      1.78
     )
     .to(
       q('.kh-preloader-door-right'),
-      {
-        xPercent: 102,
-        rotateY: -14,
-        duration: 0.52,
-        ease: 'expo.inOut',
-      },
-      1.82
+      { xPercent: 102, duration: 0.56, ease: 'sine.inOut' },
+      1.78
+    )
+    .to(
+      q('.kh-preloader-door'),
+      { opacity: 0, duration: 0.18, ease: 'sine.in' },
+      2.16
     );
 
   return tl.totalDuration(PRELOADER_DURATION_SECONDS);

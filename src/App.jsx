@@ -23,7 +23,7 @@ import { initTracking } from './config/tracking';
 
 function App() {
   const [heroRevealed, setHeroRevealed] = useState(() => shouldSkipPreloader());
-  const [preloaderDone, setPreloaderDone] = useState(() => shouldSkipPreloader());
+  const preloaderDoneRef = useRef(heroRevealed);
   const lenisRef = useRef(null);
 
   const handleHeroReveal = useCallback(() => {
@@ -31,10 +31,8 @@ function App() {
   }, []);
 
   const handlePreloaderComplete = useCallback(() => {
-    setPreloaderDone(true);
-    if (lenisRef.current) {
-      lenisRef.current.start();
-    }
+    preloaderDoneRef.current = true;
+    lenisRef.current?.start();
   }, []);
 
   useEffect(() => {
@@ -55,7 +53,7 @@ function App() {
     });
     lenisRef.current = lenis;
 
-    if (!preloaderDone) {
+    if (!preloaderDoneRef.current) {
       lenis.stop();
     }
 
@@ -73,12 +71,6 @@ function App() {
       lenisRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    if (preloaderDone && lenisRef.current) {
-      lenisRef.current.start();
-    }
-  }, [preloaderDone]);
 
   return (
     <div className="relative">

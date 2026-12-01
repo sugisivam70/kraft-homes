@@ -5,7 +5,6 @@
   inset: 0;
   z-index: 100;
   overflow: hidden;
-  perspective: 1600px;
   pointer-events: auto;
   user-select: none;
 }
@@ -16,20 +15,17 @@
   bottom: 0;
   width: 50.2%;
   background-color: #F7F5F0;
-  will-change: transform;
-  backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
 .kh-preloader-door-left {
   left: 0;
-  transform-origin: left center;
   border-right: 1px solid rgba(179, 154, 125, 0.28);
   box-shadow: 12px 0 40px rgba(20, 20, 20, 0.08);
 }
 
 .kh-preloader-door-right {
   right: 0;
-  transform-origin: right center;
   border-left: 1px solid rgba(179, 154, 125, 0.28);
   box-shadow: -12px 0 40px rgba(20, 20, 20, 0.08);
 }

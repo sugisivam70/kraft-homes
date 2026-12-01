@@ -31,7 +31,6 @@ export default function Preloader({ onHeroReveal, onComplete }) {
     if (finishedRef.current) return;
     finishedRef.current = true;
 
-    document.body.style.overflow = '';
     setShouldRender(false);
     if (typeof onHeroReveal === 'function') onHeroReveal();
     if (typeof onComplete === 'function') onComplete();
@@ -39,7 +38,7 @@ export default function Preloader({ onHeroReveal, onComplete }) {
 
   // Reveal the hero immediately for reduced motion and direct links to sections.
   useEffect(() => {
-    if (!shouldRender) {
+    if (!shouldRender && !finishedRef.current) {
       if (typeof onHeroReveal === 'function') onHeroReveal();
       if (typeof onComplete === 'function') onComplete();
     }
@@ -114,10 +113,11 @@ export default function Preloader({ onHeroReveal, onComplete }) {
   }, [shouldRender, finalizePreloader, onHeroReveal]);
 
   const handleSkip = () => {
-    if (timelineRef.current) {
-      timelineRef.current.seek('exit');
-    } else {
+    const timeline = timelineRef.current;
+    if (!timeline) {
       finalizePreloader();
+    } else if (timeline.time() < timeline.labels.exit) {
+      timeline.seek('exit');
     }
   };
 
@@ -149,7 +149,7 @@ export default function Preloader({ onHeroReveal, onComplete }) {
       <button
         type="button"
         onClick={handleSkip}
-        className="fixed bottom-6 right-6 z-30 font-body text-[10px] sm:text-xs uppercase tracking-[0.22em] text-carbon/55 hover:text-brand-red transition-colors duration-200 px-3 py-1.5 border border-bronze/30 bg-ivory/80 backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+        className="kh-preloader-skip absolute bottom-6 right-6 z-30 font-body text-[10px] sm:text-xs uppercase tracking-[0.22em] text-carbon/55 hover:text-brand-red transition-colors duration-200 px-3 py-1.5 border border-bronze/30 bg-ivory/95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
       >
         Skip Intro
       </button>
