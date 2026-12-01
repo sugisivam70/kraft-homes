@@ -2,21 +2,21 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import KitchenBlueprint from './KitchenBlueprint';
 import LogoReveal from './LogoReveal';
-import { createPreloaderTimeline } from '../../animations/preloaderTimeline';
+import {
+  createPreloaderTimeline,
+  PRELOADER_DURATION_SECONDS,
+} from '../../animations/preloaderTimeline';
 import './Preloader.css';
 
-const SESSION_KEY = 'kraft_preloader_seen';
-const HARD_TIMEOUT_MS = 3200;
+const HARD_TIMEOUT_MS = PRELOADER_DURATION_SECONDS * 1000 + 500;
 
 export function shouldSkipPreloader() {
   if (typeof window === 'undefined') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  if (window.location.hash && window.location.hash !== '#home') return true;
-  try {
-    return sessionStorage.getItem(SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
+  if (!window.location.hash || window.location.hash === '#home') return false;
+
+  const navigation = window.performance.getEntriesByType('navigation')[0];
+  return navigation?.type !== 'reload';
 }
 
 export default function Preloader({ onHeroReveal, onComplete }) {
@@ -31,19 +31,13 @@ export default function Preloader({ onHeroReveal, onComplete }) {
     if (finishedRef.current) return;
     finishedRef.current = true;
 
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Ignore storage failures in restricted browsing modes
-    }
-
     document.body.style.overflow = '';
     setShouldRender(false);
     if (typeof onHeroReveal === 'function') onHeroReveal();
     if (typeof onComplete === 'function') onComplete();
   }, [onHeroReveal, onComplete]);
 
-  // If skipped on initial load (return visit in same session, reduced motion, or deep hash)
+  // Reveal the hero immediately for reduced motion and direct links to sections.
   useEffect(() => {
     if (!shouldRender) {
       if (typeof onHeroReveal === 'function') onHeroReveal();
@@ -104,6 +98,7 @@ export default function Preloader({ onHeroReveal, onComplete }) {
         onComplete: finalizePreloader,
       });
     }, rootRef);
+    const playbackFrame = requestAnimationFrame(() => timelineRef.current.play());
 
     // Safe hard fallback timeout so visitors are never delayed or stuck
     const safetyTimer = setTimeout(() => {
@@ -111,6 +106,7 @@ export default function Preloader({ onHeroReveal, onComplete }) {
     }, HARD_TIMEOUT_MS);
 
     return () => {
+      cancelAnimationFrame(playbackFrame);
       clearTimeout(safetyTimer);
       document.body.style.overflow = previousOverflow;
       ctx.revert();
@@ -119,7 +115,7 @@ export default function Preloader({ onHeroReveal, onComplete }) {
 
   const handleSkip = () => {
     if (timelineRef.current) {
-      timelineRef.current.seek(1.8);
+      timelineRef.current.seek('exit');
     } else {
       finalizePreloader();
     }

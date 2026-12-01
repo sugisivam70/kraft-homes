@@ -1,8 +1,10 @@
 import gsap from 'gsap';
 
+export const PRELOADER_DURATION_SECONDS = 3.2;
+
 /**
  * Coordinates the 5-phase "From Blueprint to Luxury" Kraft Homes preloader timeline.
- * Total maximum runtime: ~2.3 seconds.
+ * Phase positions below use the original timeline before scaling it to the playback duration.
  *
  * Phase 1 (0.00s - 0.60s): Architectural Blueprint Drawing
  * Phase 2 (0.60s - 1.15s): Modular Kitchen Assembly & Center Convergence
@@ -56,6 +58,7 @@ export function createPreloaderTimeline({
 
   const tl = gsap.timeline({
     defaults: { ease: 'power3.inOut' },
+    paused: true,
     onComplete,
   });
 
@@ -229,7 +232,7 @@ export function createPreloaderTimeline({
   // ------------------------------------------------------------------
   // PHASE 5 (1.80s - 2.30s): Cinematic Cabinet-Door Opening -> Hero
   // ------------------------------------------------------------------
-  tl.to(
+  tl.addLabel('exit', 1.80).to(
     q('.kh-logo-stage'),
     {
       opacity: 0,
@@ -265,5 +268,5 @@ export function createPreloaderTimeline({
       1.82
     );
 
-  return tl;
+  return tl.totalDuration(PRELOADER_DURATION_SECONDS);
 }
