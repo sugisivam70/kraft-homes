@@ -173,7 +173,9 @@ function CollectionCard({ collection, index }) {
             <ul
               data-stagger
               aria-label={`${collection.title} highlights`}
-              className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-3 mb-9 py-5 border-y ${
+              className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-3 ${
+                collection.partners?.length ? 'mb-6' : 'mb-9'
+              } py-5 border-y ${
                 isEven ? 'border-carbon/12' : 'border-ivory/12'
               }`}
             >
@@ -192,6 +194,65 @@ function CollectionCard({ collection, index }) {
                 </li>
               ))}
             </ul>
+
+            {/* Associated System Brands (when supplied, e.g. Aluminium Solutions) */}
+            {collection.partners && collection.partners.length > 0 && (
+              <div data-stagger className="mb-8">
+                <p
+                  className={`text-[10px] font-body uppercase tracking-[0.22em] mb-3 ${
+                    isEven ? 'text-warm-gray' : 'text-bronze/85'
+                  }`}
+                >
+                  Featured Systems &amp; Brands
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  {collection.partners.map((partner) => {
+                    const logoSrc = isEven ? partner.logo : partner.logoLight || partner.logo;
+                    return (
+                      <div
+                        key={partner.id}
+                        className={`flex items-center gap-3 px-4 py-2.5 border ${
+                          isEven
+                            ? 'border-carbon/15 bg-pure-white/75'
+                            : 'border-ivory/15 bg-pure-white/[0.04]'
+                        }`}
+                      >
+                        {logoSrc ? (
+                          <img
+                            src={logoSrc}
+                            alt={`${partner.name} logo`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-5 w-auto object-contain opacity-90"
+                          />
+                        ) : (
+                          <span
+                            className={`font-heading text-base font-medium tracking-wide ${
+                              isEven ? 'text-carbon' : 'text-ivory'
+                            }`}
+                          >
+                            {partner.name}
+                          </span>
+                        )}
+                        <span
+                          aria-hidden="true"
+                          className={`h-3.5 w-px ${
+                            isEven ? 'bg-carbon/15' : 'bg-ivory/20'
+                          }`}
+                        />
+                        <span
+                          className={`text-[11px] font-body tracking-wide ${
+                            isEven ? 'text-carbon/70' : 'text-ivory/70'
+                          }`}
+                        >
+                          {partner.role}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Enquiry CTA */}
             <div data-stagger>

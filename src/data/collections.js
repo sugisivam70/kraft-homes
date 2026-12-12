@@ -100,14 +100,31 @@ export const collections = [
     title: 'Aluminium Solutions',
     subtitle: 'Modern Architectural Finishes',
     description:
-      'Contemporary aluminium systems that bring lightweight strength and design versatility to modern architectural applications.',
-    image: '/images/aluminium/collection-aluminium.webp',
+      'Contemporary ACS aluminium systems, sleek architectural partition framing, and precision aluminium window solutions from Schon that unite lightweight strength with versatile modern design.',
+    image: '/images/aluminium/collection-aluminium-systems.webp',
     imageAlt:
-      'Slim black and bronze anodized aluminium framed fluted-glass sliding doors and illuminated pantry cabinetry',
+      'Slim matte black aluminium sliding window systems and bronze anodized fluted-glass architectural partition doors opening onto a sunlit terrace',
     features: [
       'ACS aluminium solutions',
-      'Contemporary architectural finishes',
+      'Schon aluminium window systems',
       'Functional aluminium systems',
+      'Partition & architectural framing',
+      'Lightweight strength & versatility',
+      'Contemporary architectural finishes',
+    ],
+    partners: [
+      {
+        id: 'schon',
+        name: 'Schon',
+        role: 'Aluminium Window Solutions',
+        logoLight: '/images/brands/schon-light.png',
+      },
+      {
+        id: 'acs-aluminium',
+        name: 'ACS Aluminium',
+        role: 'Architectural Profile & Framing Systems',
+        logoLight: '',
+      },
     ],
     enquiryCategory: 'Aluminium Solutions',
   },

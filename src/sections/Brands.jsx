@@ -93,7 +93,11 @@ export default function Brands() {
       ...brandCategories.map((cat) => ({
         id: cat.id,
         title: cat.title,
-        count: cat.brands.length,
+        count: allBrands.filter(
+          (brand) =>
+            brand.categoryId === cat.id ||
+            brand.secondaryCategoryIds?.includes(cat.id)
+        ).length,
       })),
     ],
     []
@@ -106,11 +110,16 @@ export default function Brands() {
     const selectedCategory = brandCategories.find((cat) => cat.id === activeTab);
     if (!selectedCategory) return allBrands;
 
-    return selectedCategory.brands.map((brand) => ({
-      ...brand,
-      categoryId: selectedCategory.id,
-      category: selectedCategory.title,
-    }));
+    return allBrands
+      .filter(
+        (brand) =>
+          brand.categoryId === selectedCategory.id ||
+          brand.secondaryCategoryIds?.includes(selectedCategory.id)
+      )
+      .map((brand) => ({
+        ...brand,
+        category: selectedCategory.title,
+      }));
   }, [activeTab]);
 
   const firstRowBrands = useMemo(() => marqueeBrands, []);

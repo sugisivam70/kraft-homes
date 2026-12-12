@@ -10,7 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Building2,
-  Factory,
+  HardHat,
   Warehouse,
   Phone,
 } from 'lucide-react';
@@ -26,7 +26,7 @@ import {
 
 const ICON_BY_FACILITY = {
   'Display Showroom': Building2,
-  'Manufacturing Unit': Factory,
+  'Ongoing Site Work': HardHat,
   Warehouse: Warehouse,
 };
 
@@ -36,7 +36,7 @@ const STYLE_BY_FACILITY = {
     accentGlow:
       'radial-gradient(circle at 22% 28%, rgba(179, 154, 125, 0.35), transparent 58%)',
   },
-  'Manufacturing Unit': {
+  'Ongoing Site Work': {
     gradient: 'linear-gradient(145deg, #1C1C1C 0%, #2B2622 55%, #4A3D31 100%)',
     accentGlow:
       'radial-gradient(circle at 80% 25%, rgba(215, 25, 32, 0.25), transparent 55%)',
@@ -48,7 +48,12 @@ const STYLE_BY_FACILITY = {
   },
 };
 
-const FILTER_OPTIONS = ['All Facilities', ...company.about.infrastructure];
+const FILTER_OPTIONS = [
+  'All Facilities',
+  'Display Showroom',
+  'Ongoing Site Work',
+  'Warehouse',
+];
 
 export default function Showroom() {
   const sectionRef = useRef(null);
@@ -189,9 +194,9 @@ export default function Showroom() {
 
           <p className="showroom-reveal body-text font-body text-base sm:text-lg text-carbon/75 mt-6 max-w-2xl">
             Behind every {company.name} kitchen in {company.location} stands an
-            integrated ecosystem — our{' '}
-            {company.about.infrastructure.join(', ').toLowerCase()} — ensuring
-            architectural control from consultation to final installation.
+            integrated ecosystem — our display showroom, active ongoing site work
+            supervision, and organized warehouse staging — ensuring architectural
+            control from consultation to final handover.
           </p>
         </header>
 

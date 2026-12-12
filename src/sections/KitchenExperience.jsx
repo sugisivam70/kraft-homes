@@ -208,8 +208,8 @@ export default function KitchenExperience() {
           </div>
 
           <p className="reveal-item body-text text-warm-gray max-w-md text-sm md:text-base">
-            Select any pulsing architectural marker to inspect our European appliances,
-            precision soft-close hardware, and bespoke quartz surfaces.
+            Select any pulsing architectural marker to inspect our cabinetry shutters,
+            European appliances, precision soft-close hardware, and bespoke quartz surfaces.
           </p>
         </div>
       </div>

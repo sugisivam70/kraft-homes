@@ -1,18 +1,18 @@
 // Interactive Kitchen Hotspot Data
-// Coordinates are calibrated specifically to /images/kitchens/interactive-kitchen.webp
+// Coordinates are calibrated specifically to /images/kitchens/interactive-kitchen-shutters.webp
 
 export const kitchenInteractiveImage = {
-  src: '/images/kitchens/interactive-kitchen.webp',
-  alt: 'Wide-angle European modular kitchen featuring matte cabinetry, walnut pantry, quartz island, linear LED pendant, black extractor hood, and built-in oven tower',
+  src: '/images/kitchens/interactive-kitchen-shutters.webp',
+  alt: 'Wide-angle European modular kitchen featuring matte greige fluted shutters, oak pantry storage, quartz waterfall island, soft-close cutlery drawer, induction hob and ceiling chimney, integrated lighting, and built-in walnut appliance tower',
 };
 
 export const kitchenHotspots = [
   {
-    id: 'cabinetry',
-    label: 'Premium Cabinetry',
+    id: 'shutters',
+    label: 'Shutters',
     description:
-      'Handleless floor-to-ceiling modular cabinetry in matte lacquer and smoked wood veneers crafted to fit your kitchen layout.',
-    position: { x: 16, y: 40 },
+      'Shutters – Elegant and functional front panel finishes designed to enhance the look, usability and premium appeal of modular kitchen cabinetry.',
+    position: { x: 18, y: 46 },
     enquiryCategory: 'Modular Kitchen',
   },
   {
@@ -20,7 +20,15 @@ export const kitchenHotspots = [
     label: 'Kitchen Storage Solutions',
     description:
       'Intelligent pantry shelving, corner storage units, and custom pull-out organizers that keep everyday essentials accessible.',
-    position: { x: 27, y: 44 },
+    position: { x: 29, y: 34 },
+    enquiryCategory: 'Architectural Hardware',
+  },
+  {
+    id: 'drawers',
+    label: 'Soft-Close Drawer Systems',
+    description:
+      'Precision Blum and Häfele drawer runners with damped soft-close mechanics and clean full-extension load capacity.',
+    position: { x: 35, y: 81 },
     enquiryCategory: 'Architectural Hardware',
   },
   {
@@ -28,23 +36,15 @@ export const kitchenHotspots = [
     label: 'Quartz Countertop',
     description:
       'Honed marble-veined quartz island worktop engineered for stain resistance, heat durability, and refined minimalist presence.',
-    position: { x: 42, y: 54 },
+    position: { x: 49, y: 67 },
     enquiryCategory: 'Quartz Countertops',
-  },
-  {
-    id: 'drawers',
-    label: 'Soft-Close Drawer Systems',
-    description:
-      'Precision Blum and Häfele drawer runners with damped soft-close mechanics and clean full-extension load capacity.',
-    position: { x: 42, y: 69 },
-    enquiryCategory: 'Architectural Hardware',
   },
   {
     id: 'lighting',
     label: 'Integrated Lighting',
     description:
       'Architectural linear suspension lighting and warm indirect shelf illumination calibrated for prep clarity and dining ambiance.',
-    position: { x: 56, y: 28 },
+    position: { x: 53, y: 33 },
     enquiryCategory: 'Complete Home Interiors',
   },
   {
@@ -52,7 +52,7 @@ export const kitchenHotspots = [
     label: 'Hob & Chimney',
     description:
       'Flush induction cooktops paired with quiet, high-extraction architectural hoods from Falmec, Bosch, Siemens, and Häfele.',
-    position: { x: 69, y: 42 },
+    position: { x: 61, y: 58 },
     enquiryCategory: 'Kitchen Appliances',
   },
   {
@@ -60,7 +60,15 @@ export const kitchenHotspots = [
     label: 'Built-in Appliances',
     description:
       'Seamlessly integrated ovens, microwave combinations, and cooling appliances aligned flush within tall architectural housing.',
-    position: { x: 86, y: 45 },
+    position: { x: 78, y: 48 },
     enquiryCategory: 'Kitchen Appliances',
+  },
+  {
+    id: 'cabinetry',
+    label: 'Premium Cabinetry',
+    description:
+      'Handleless floor-to-ceiling modular cabinetry in matte lacquer and smoked wood veneers crafted to fit your kitchen layout.',
+    position: { x: 87, y: 29 },
+    enquiryCategory: 'Modular Kitchen',
   },
 ];
