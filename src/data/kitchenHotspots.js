@@ -10,10 +10,16 @@ export const kitchenHotspots = [
   {
     id: 'shutters',
     label: 'Shutters',
+    panelTitle: 'Premium Kitchen Shutters',
     description:
-      'Shutters – Elegant and functional front panel finishes designed to enhance the look, usability and premium appeal of modular kitchen cabinetry.',
+      'Discover elegant kitchen shutters and cabinet front finishes that enhance the appearance, functionality and character of your modular kitchen.',
+    highlights: [
+      'Contemporary cabinet front designs',
+      'Premium surface finishes',
+      'Customized shutter options',
+    ],
     position: { x: 18, y: 46 },
-    enquiryCategory: 'Modular Kitchen',
+    enquiryCategory: 'Shutters',
   },
   {
     id: 'storage',
@@ -37,7 +43,7 @@ export const kitchenHotspots = [
     description:
       'Honed marble-veined quartz island worktop engineered for stain resistance, heat durability, and refined minimalist presence.',
     position: { x: 49, y: 67 },
-    enquiryCategory: 'Quartz Countertops',
+    enquiryCategory: 'Quartz and Premium Surfaces',
   },
   {
     id: 'lighting',
@@ -45,7 +51,7 @@ export const kitchenHotspots = [
     description:
       'Architectural linear suspension lighting and warm indirect shelf illumination calibrated for prep clarity and dining ambiance.',
     position: { x: 53, y: 33 },
-    enquiryCategory: 'Complete Home Interiors',
+    enquiryCategory: 'Wardrobes and Home Interiors',
   },
   {
     id: 'hob-chimney',
@@ -69,6 +75,6 @@ export const kitchenHotspots = [
     description:
       'Handleless floor-to-ceiling modular cabinetry in matte lacquer and smoked wood veneers crafted to fit your kitchen layout.',
     position: { x: 87, y: 29 },
-    enquiryCategory: 'Modular Kitchen',
+    enquiryCategory: 'Modular Kitchens',
   },
 ];

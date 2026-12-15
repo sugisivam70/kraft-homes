@@ -101,13 +101,49 @@ export const hardwareMechanisms = [
   {
     id: 'pivot-doors',
     number: '09',
-    title: 'Premium Pivot Doors',
+    title: 'FritsJurgens Pivot Door Mechanisms',
     category: 'Architectural Thresholds',
     brands: ['FritsJurgens', 'Ozone'],
     summary:
-      'Concealed floor-to-ceiling pivot systems engineered inside the door leaf itself—supporting heavy timber or glass doors cleanly.',
+      'Concealed floor-to-ceiling FritsJurgens pivot systems engineered inside the door leaf itself—supporting heavy timber or glass doors cleanly.',
     closedNote: 'Minimalist full-height architectural partition with virtually zero visible frame.',
-    openNote: 'Effortless hydraulic pivot movement with smooth hold-open stops at 90°.',
+    openNote: 'Effortless FritsJurgens hydraulic pivot movement with smooth hold-open stops at 90°.',
+    enquiryCategory: 'Architectural Hardware',
+  },
+  {
+    id: 'kitchen-shutters',
+    number: '10',
+    title: 'Premium Kitchen Shutters',
+    category: 'Cabinet Front Systems',
+    brands: ['Blum', 'Häfele'],
+    summary:
+      'Contemporary cabinet front designs paired with fluted veneers, velvet matte lacquers, and customized shutter options.',
+    closedNote: 'Continuous flush vertical fronts define the visual rhythm of your kitchen.',
+    openNote: 'Balanced damped hinge travel protects fragile edges across high-use shutter doors.',
+    enquiryCategory: 'Shutters',
+  },
+  {
+    id: 'sinks-faucets',
+    number: '11',
+    title: 'Premium Sinks & Kitchen Faucets',
+    category: 'Wet Zone Engineering',
+    brands: ['Häfele', 'Architectural Grade'],
+    summary:
+      'Deep sound-dampened undermount sinks paired with high-arc pull-down kitchen faucets engineered for ergonomic culinary workflow.',
+    closedNote: 'Flush-mounted rims preserve uninterrupted quartz counter sightlines.',
+    openNote: 'Flexible pull-down aerator spray reaches every corner of the workstation bowl.',
+    enquiryCategory: 'Sinks and Faucets',
+  },
+  {
+    id: 'under-sink-systems',
+    number: '12',
+    title: 'Under-Sink & Waste Sorting Kits',
+    category: 'Wet Zone Organization',
+    brands: ['Blum', 'Häfele'],
+    summary:
+      'U-shaped cut-out base drawers and segregated multi-bin pull-outs utilizing space cleanly beneath kitchen sinks and plumbing lines.',
+    closedNote: 'Concealed full-height drawer fascia integrates seamlessly into the sink base module.',
+    openNote: 'Full-extension runners bring detergent caddies and dual sorting bins cleanly forward.',
     enquiryCategory: 'Architectural Hardware',
   },
 ];

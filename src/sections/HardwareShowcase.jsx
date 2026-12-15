@@ -157,6 +157,44 @@ function MechanismDiagram({ id, isOpen }) {
         </svg>
       );
 
+    case 'kitchen-shutters':
+      return (
+        <svg viewBox="0 0 220 130" className="w-full h-36" aria-hidden="true">
+          <rect x="44" y="16" width="132" height="98" fill="#F7F5F0" stroke={frameStroke} strokeWidth="1.4" />
+          <line x1="44" y1="48" x2="176" y2="48" stroke="#B39A7D" strokeWidth="0.9" />
+          <line x1="44" y1="82" x2="176" y2="82" stroke="#B39A7D" strokeWidth="0.9" />
+          <motion.g
+            animate={{ scaleX: isOpen ? 0.35 : 1 }}
+            style={{ originX: '44px' }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <rect x="46" y="18" width="62" height="94" fill="#FFFFFF" stroke={strokeMain} strokeWidth="1.5" />
+            <line x1="56" y1="24" x2="56" y2="106" stroke="#B39A7D" strokeWidth="0.8" />
+            <line x1="66" y1="24" x2="66" y2="106" stroke="#B39A7D" strokeWidth="0.8" />
+          </motion.g>
+          <rect x="112" y="18" width="62" height="94" fill="#FFFFFF" stroke={frameStroke} strokeWidth="1.3" />
+        </svg>
+      );
+
+    case 'sinks-faucets':
+      return (
+        <svg viewBox="0 0 220 130" className="w-full h-36" aria-hidden="true">
+          {/* Quartz counter cross-section */}
+          <line x1="22" y1="74" x2="198" y2="74" stroke={frameStroke} strokeWidth="2" />
+          {/* Undermount Workstation Sink Bowl */}
+          <path d="M52 74 V108 H152 V74" fill="#F7F5F0" stroke={strokeMain} strokeWidth="1.6" />
+          {/* Gooseneck Faucet & Pull-Down Spray Nozzle */}
+          <path d="M168 74 V38 C168 20, 128 20, 128 40" fill="none" stroke={frameStroke} strokeWidth="3" strokeLinecap="round" />
+          <motion.g
+            animate={{ y: isOpen ? 16 : 0, x: isOpen ? -18 : 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <rect x="123" y="38" width="10" height="12" fill={strokeMain} />
+            <line x1="128" y1="53" x2="128" y2="66" stroke="#D71920" strokeWidth="1.4" strokeDasharray={isOpen ? '2 2' : '0 10'} opacity={isOpen ? 1 : 0} />
+          </motion.g>
+        </svg>
+      );
+
     default:
       return (
         <svg viewBox="0 0 220 130" className="w-full h-36" aria-hidden="true">

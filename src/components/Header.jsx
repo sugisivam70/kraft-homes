@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle, ArrowUpRight } from 'lucide-react';
+import InstagramGlyph from './InstagramGlyph';
 import { company, navigation } from '../data/company';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useMagneticButton } from '../hooks/useMagneticButton';
@@ -110,31 +111,27 @@ function Header({ revealReady = true }) {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 lg:h-24 flex items-center justify-between gap-4 lg:gap-6">
-          {/* Left: High-Visibility Brand Logo Plaque */}
+          {/* Left: Original Logo in High-Visibility Ivory Architectural Plaque (preserves exact Black & Red branding) */}
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, 'home')}
-            className={`relative z-10 flex items-center shrink-0 group focus:outline-none transition-all duration-300 ${
-              isScrolled
-                ? 'py-1.5'
-                : 'bg-carbon/55 backdrop-blur-md border border-pure-white/15 px-3 sm:px-4 py-2 shadow-lg'
-            }`}
+            className="relative z-10 flex items-center shrink-0 group focus:outline-none bg-ivory/95 backdrop-blur-md border border-bronze/25 px-3 sm:px-4 py-1.5 sm:py-2 shadow-md transition-all duration-300 hover:bg-pure-white"
             aria-label={`${company.name} — ${company.tagline}`}
           >
             {!logoError ? (
               <img
-                src={company.logos.headerLight}
+                src={company.logos.horizontalOriginal}
                 alt={`${company.name} — ${company.tagline}`}
                 onError={() => setLogoError(true)}
-                className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                className="h-8 sm:h-9 lg:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
             ) : (
               <div className="flex flex-col leading-none">
-                <span className="font-heading text-xl lg:text-2xl tracking-[0.14em] uppercase text-pure-white font-medium">
+                <span className="font-heading text-xl lg:text-2xl tracking-[0.14em] uppercase text-carbon font-semibold">
                   Kraft <span className="text-brand-red">H</span>omes
                 </span>
-                <span className="font-body text-[9px] tracking-[0.22em] uppercase text-bronze mt-1">
-                  Salem
+                <span className="font-body text-[9px] tracking-[0.22em] uppercase text-carbon/70 mt-0.5">
+                  {company.tagline}
                 </span>
               </div>
             )}
@@ -180,7 +177,21 @@ function Header({ revealReady = true }) {
           </nav>
 
           {/* Right: Desktop CTAs & Mobile Trigger */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+            <a
+              href={company.contact.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent(events.INSTAGRAM_PROFILE_CLICK, { source: 'header_icon' })
+              }
+              aria-label={`Follow ${company.name} on Instagram (${company.contact.social.instagramHandle})`}
+              title={`Instagram ${company.contact.social.instagramHandle}`}
+              className="inline-flex items-center justify-center w-9 h-9 lg:w-10 lg:h-10 rounded-full border border-pure-white/25 bg-carbon/35 text-pure-white/95 hover:text-pure-white hover:border-brand-red hover:bg-brand-red transition-all duration-300"
+            >
+              <InstagramGlyph className="w-4 h-4" />
+            </a>
+
             <a
               href={whatsappHref}
               target="_blank"
@@ -247,18 +258,18 @@ function Header({ revealReady = true }) {
               <a
                 href="#home"
                 onClick={(e) => scrollToSection(e, 'home')}
-                className="flex items-center"
+                className="flex items-center bg-ivory px-3 py-1.5 border border-bronze/25"
                 aria-label={`${company.name} - Home`}
               >
                 {!logoError ? (
                   <img
-                    src={company.logos.headerLight}
+                    src={company.logos.horizontalOriginal}
                     alt={company.name}
-                    className="h-9 w-auto object-contain"
+                    className="h-8 w-auto object-contain"
                   />
                 ) : (
-                  <span className="font-heading text-xl tracking-[0.14em] uppercase text-pure-white">
-                    {company.name}
+                  <span className="font-heading text-xl tracking-[0.14em] uppercase text-carbon font-semibold">
+                    Kraft <span className="text-brand-red">H</span>omes
                   </span>
                 )}
               </a>
@@ -335,6 +346,19 @@ function Header({ revealReady = true }) {
                 </button>
 
                 <a
+                  href={company.contact.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent(events.INSTAGRAM_PROFILE_CLICK, { source: 'mobile_drawer' })
+                  }
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-pure-white/25 text-pure-white px-5 py-3.5 text-xs font-body font-medium uppercase tracking-[0.18em] hover:border-brand-red hover:bg-brand-red transition-colors"
+                >
+                  <InstagramGlyph className="w-4 h-4" />
+                  <span>{company.contact.social.instagramHandle}</span>
+                </a>
+
+                <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -349,7 +373,12 @@ function Header({ revealReady = true }) {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-body text-warm-gray">
-                <span>{company.tagline}</span>
+                <span>
+                  {company.mantraLead}{' '}
+                  <strong className="text-brand-red font-semibold">
+                    {company.mantraHighlight}
+                  </strong>
+                </span>
                 <span className="text-pure-white/70">{company.location}</span>
               </div>
             </motion.div>

@@ -19,11 +19,19 @@ export default function BrandDivider({ theme = 'light', label }) {
           }`}
         />
         <div className="flex items-center gap-3 shrink-0">
-          <img
-            src={isDark ? company.logos.monogramLight : company.logos.monogramDark}
-            alt=""
-            className="h-6 w-auto opacity-70"
-          />
+          <span
+            className={
+              isDark
+                ? 'inline-flex items-center justify-center bg-ivory/95 px-2.5 py-1 border border-bronze/30'
+                : 'inline-flex items-center justify-center'
+            }
+          >
+            <img
+              src={company.logos.monogramOriginal}
+              alt=""
+              className="h-6 w-auto opacity-85"
+            />
+          </span>
           {label && (
             <span className="font-body text-[10px] uppercase tracking-[0.26em] text-bronze">
               {label}

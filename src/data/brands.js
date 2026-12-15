@@ -102,19 +102,6 @@ export const brandCategories = [
     ],
   },
   {
-    id: 'materials',
-    title: 'Materials & Systems',
-    brands: [
-      {
-        id: 'jindal-steel',
-        name: 'Jindal Steel',
-        subtitle: 'Stainless Steel Kitchen Systems',
-        logo: '/images/brands/jindal.png',
-        origin: 'India',
-      },
-    ],
-  },
-  {
     id: 'aluminium-solutions',
     title: 'Aluminium Solutions',
     brands: [
@@ -123,16 +110,7 @@ export const brandCategories = [
         name: 'Schon',
         subtitle: 'Aluminium Window Solutions',
         logo: '/images/brands/schon.png',
-        origin: 'Architectural Windows & Sliders',
-      },
-      {
-        id: 'acs-aluminium',
-        name: 'ACS Aluminium',
-        subtitle: 'Architectural Profile Systems',
-        // Drop an official ACS Aluminium logo SVG/PNG at /images/brands/acs-aluminium.svg and reference here
-        logo: '',
-        origin: 'Partition & Framing Systems',
-        secondaryCategoryIds: ['materials'],
+        origin: 'Architectural Window Systems',
       },
     ],
   },
@@ -157,7 +135,5 @@ export const marqueeBrands = [
   { id: 'ozone', name: 'Ozone Hardware', logo: '/images/brands/ozone.webp', category: 'Hardware' },
   { id: 'agl', name: 'AGL Quartz', logo: '/images/brands/agl.svg', category: 'Quartz & Surfaces' },
   { id: 'terra', name: 'Terra', logo: '', parentLogo: '/images/brands/hafele.svg', category: 'Quartz by Häfele' },
-  { id: 'jindal', name: 'Jindal Steel', logo: '/images/brands/jindal.png', category: 'Steel Kitchens' },
   { id: 'schon', name: 'Schon', logo: '/images/brands/schon.png', category: 'Aluminium Window Solutions' },
-  { id: 'acs', name: 'ACS Aluminium', logo: '', category: 'Aluminium Systems' },
 ];

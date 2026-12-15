@@ -11,26 +11,8 @@ import {
   MessageCircle,
   X,
 } from 'lucide-react';
-
-function InstagramGlyph({ className = 'w-3.5 h-3.5' }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
-import { company, navigation } from '../data/company';
+import InstagramGlyph from './InstagramGlyph';
+import { company, navigation, quickExperienceLinks } from '../data/company';
 import { collections } from '../data/collections';
 import { events, trackEvent } from '../config/tracking';
 import { navigateToEnquiry } from '../utils/whatsapp';
@@ -169,15 +151,26 @@ function Footer() {
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-              <img
-                src={company.logos.headerLight}
-                alt={`${company.name} — ${company.tagline}`}
-                className="h-14 sm:h-20 md:h-24 w-auto object-contain object-left"
-              />
-              <span
-                className="hidden md:block w-16 h-[2px] bg-brand-red mb-3 shrink-0"
-                aria-hidden="true"
-              />
+              <div className="inline-flex bg-ivory border border-bronze/35 px-5 sm:px-7 py-3.5 sm:py-4 shadow-lg self-start">
+                <img
+                  src={company.logos.horizontalOriginal}
+                  alt={`${company.name} — ${company.tagline}`}
+                  className="h-11 sm:h-14 md:h-16 w-auto object-contain object-left"
+                />
+              </div>
+
+              <div className="flex flex-col md:items-end gap-2">
+                <p className="font-heading text-2xl sm:text-3xl tracking-tight text-pure-white">
+                  {company.mantraLead}{' '}
+                  <span className="text-brand-red font-semibold">
+                    {company.mantraHighlight}
+                  </span>
+                </p>
+                <span
+                  className="w-16 h-[2px] bg-brand-red shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
           </div>
 
@@ -187,9 +180,9 @@ function Footer() {
             <div ref={setColumnRef(0)} className="space-y-5">
               <h2 className="eyebrow text-bronze">Company</h2>
               <div className="space-y-4">
-                <div className="inline-block bg-pure-white/5 border border-pure-white/10 px-4 py-3">
+                <div className="inline-block bg-ivory border border-bronze/30 px-4 py-3 shadow-sm">
                   <img
-                    src={company.logos.stackedLight}
+                    src={company.logos.stackedOriginal}
                     alt={company.name}
                     className="h-16 w-auto object-contain"
                   />
@@ -204,12 +197,15 @@ function Footer() {
                   href={company.contact.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow Kraft Homes on Instagram"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-pure-white/15 text-xs font-medium tracking-wider uppercase text-warm-gray hover:text-pure-white hover:border-bronze transition"
+                  onClick={() =>
+                    trackEvent(events.INSTAGRAM_PROFILE_CLICK, { source: 'footer' })
+                  }
+                  aria-label={`Follow Kraft Homes on Instagram (${company.contact.social.instagramHandle})`}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-red text-pure-white text-xs font-medium tracking-wider uppercase hover:bg-pure-white hover:text-carbon transition"
                 >
-                  <InstagramGlyph className="w-3.5 h-3.5 text-bronze" />
-                  <span>Instagram</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
+                  <InstagramGlyph className="w-3.5 h-3.5" />
+                  <span>{company.contact.social.instagramHandle}</span>
+                  <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -219,7 +215,7 @@ function Footer() {
               <h2 className="eyebrow text-bronze">Quick Links</h2>
               <nav aria-label="Footer quick links">
                 <ul className="space-y-3">
-                  {navigation.map((item) => (
+                  {[...navigation, ...quickExperienceLinks].map((item) => (
                     <li key={item.id}>
                       <a
                         href={item.href}
@@ -286,28 +282,37 @@ function Footer() {
                       onClick={() =>
                         trackEvent(events.SHOWROOM_DIRECTIONS, { source: 'footer' })
                       }
-                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-warm-gray hover:text-pure-white transition"
+                      className="inline-flex items-center gap-2 mt-2 px-4 py-2 bg-brand-red hover:bg-pure-white hover:text-carbon text-pure-white text-[11px] font-semibold uppercase tracking-[0.16em] transition"
                     >
-                      <span>View on Maps</span>
-                      <ExternalLink className="w-3 h-3 text-bronze" aria-hidden="true" />
+                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>GET DIRECTIONS</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
                     </a>
                   </div>
                 </li>
 
-                <li className="flex items-center gap-3">
+                <li className="flex items-start gap-3">
                   <Phone
-                    className="w-4 h-4 text-bronze shrink-0"
+                    className="w-4 h-4 text-bronze shrink-0 mt-1"
                     aria-hidden="true"
                   />
-                  <a
-                    href={`tel:+${company.contact.phoneClean}`}
-                    onClick={() =>
-                      trackEvent(events.PHONE_CLICK, { source: 'footer' })
-                    }
-                    className="text-warm-gray hover:text-pure-white transition"
-                  >
-                    {company.contact.phone}
-                  </a>
+                  <div className="flex flex-col gap-1">
+                    {company.contact.phones.map((phoneItem) => (
+                      <a
+                        key={phoneItem.tel}
+                        href={`tel:${phoneItem.tel}`}
+                        onClick={() =>
+                          trackEvent(events.PHONE_CLICK, {
+                            source: 'footer',
+                            phone: phoneItem.display,
+                          })
+                        }
+                        className="text-warm-gray hover:text-pure-white transition"
+                      >
+                        {phoneItem.display}
+                      </a>
+                    ))}
+                  </div>
                 </li>
 
                 <li className="flex items-center gap-3">
@@ -388,7 +393,11 @@ function Footer() {
             </div>
 
             <p className="text-center md:text-right">
-              An extension of{' '}
+              {company.mantraLead}{' '}
+              <span className="text-brand-red font-semibold">
+                {company.mantraHighlight}
+              </span>{' '}
+              &bull; An extension of{' '}
               <span className="text-pure-white/90 font-medium">
                 {company.parent}
               </span>

@@ -1,47 +1,33 @@
-// Customer Video Testimonials Data
-// IMPORTANT: Never fabricate customer names, reviews, ratings, or testimonial videos.
-// Add actual customer interview videos, YouTube IDs, or Instagram Reel-style vertical clips here when approved:
-//   videoUrl: '/videos/testimonials/<client-video>.mp4',
-//   youtubeId: '<youtube-video-id>', // optional lightweight YouTube embed
-//   thumbnailUrl: '/images/testimonials/<poster>.webp',
-//   aspect: 'portrait' | 'landscape',
-//   captions: 'Optional customer quote or subtitle summary when approved'
+// Real Customer Video Testimonials Data (YouTube Shorts)
+// Keep neutral client story labels rather than fabricated customer names/ratings unless approved by the client.
 
 export const testimonials = [
   {
-    id: 'testimonial-placeholder-1',
-    customerName: 'Client Video Story — Pending Upload',
-    projectCategory: 'Modular Kitchen',
-    videoUrl: '',
-    youtubeId: '',
-    thumbnailUrl: '',
-    duration: 'Reel',
+    id: 'yt-short-1',
+    youtubeId: 'MYOozkQF2sU',
+    title: 'Customer Testimonial 01',
+    customerName: 'Kraft Homes Client Experience 01',
+    projectCategory: 'Customer Story & Review',
+    shortsUrl: 'https://www.youtube.com/shorts/MYOozkQF2sU',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/MYOozkQF2sU',
+    thumbnailUrl: '/images/testimonials/yt-short-1.webp',
+    duration: 'YouTube Short',
     aspect: 'portrait',
     captions: '',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    id: 'testimonial-placeholder-2',
-    customerName: 'Client Video Story — Pending Upload',
-    projectCategory: 'Complete Home Interiors',
-    videoUrl: '',
-    youtubeId: '',
-    thumbnailUrl: '',
-    duration: 'Reel',
+    id: 'yt-short-2',
+    youtubeId: 'a_UcmjCnUy0',
+    title: 'Customer Testimonial 02',
+    customerName: 'Kraft Homes Client Experience 02',
+    projectCategory: 'Customer Story & Review',
+    shortsUrl: 'https://www.youtube.com/shorts/a_UcmjCnUy0',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/a_UcmjCnUy0',
+    thumbnailUrl: '/images/testimonials/yt-short-2.webp',
+    duration: 'YouTube Short',
     aspect: 'portrait',
     captions: '',
-    isPlaceholder: true,
-  },
-  {
-    id: 'testimonial-placeholder-3',
-    customerName: 'Client Video Story — Pending Upload',
-    projectCategory: 'Wardrobes & Hardware',
-    videoUrl: '',
-    youtubeId: '',
-    thumbnailUrl: '',
-    duration: 'Video',
-    aspect: 'landscape',
-    captions: '',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];

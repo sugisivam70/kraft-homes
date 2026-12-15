@@ -15,7 +15,9 @@ import {
   Phone,
   ShieldCheck,
   AlertCircle,
+  Navigation,
 } from 'lucide-react';
+import InstagramGlyph from '../components/InstagramGlyph';
 import { company } from '../data/company';
 import { productDropdownOptions } from '../data/collections';
 import { openWhatsApp, WHATSAPP_CHAT_URL } from '../utils/whatsapp';
@@ -111,10 +113,19 @@ export default function Enquiry() {
 
   // Listen for product preselection events from Collections, KitchenExperience, HardwareShowcase, etc.
   useEffect(() => {
+    const CATEGORY_ALIASES = {
+      'Modular Kitchen': 'Modular Kitchens',
+      Wardrobes: 'Wardrobes and Home Interiors',
+      'Complete Home Interiors': 'Wardrobes and Home Interiors',
+      'Quartz Countertops': 'Quartz and Premium Surfaces',
+      'Aluminium Solutions': 'Aluminium Window Solutions',
+    };
+
     const handleCategorySelect = (event) => {
       const { category, note } = event.detail || {};
-      if (category && productDropdownOptions.includes(category)) {
-        setValue('product', category, { shouldValidate: true, shouldDirty: true });
+      const resolvedCategory = CATEGORY_ALIASES[category] || category;
+      if (resolvedCategory && productDropdownOptions.includes(resolvedCategory)) {
+        setValue('product', resolvedCategory, { shouldValidate: true, shouldDirty: true });
       }
       if (note && !getValues('message')) {
         setValue('message', note, { shouldDirty: true });
@@ -657,13 +668,17 @@ export default function Enquiry() {
 
               <div className="relative z-10 space-y-8">
                 <div>
-                  <img
-                    src={company.logos.headerLight}
-                    alt={company.name}
-                    className="h-9 w-auto object-contain mb-5"
-                  />
+                  <div className="inline-block bg-ivory/95 border border-bronze/30 px-4 py-2.5 mb-5 shadow-md">
+                    <img
+                      src={company.logos.horizontalOriginal}
+                      alt={company.name}
+                      className="h-8 w-auto object-contain"
+                    />
+                  </div>
                   <span className="eyebrow text-bronze block mb-3">
-                    {company.parent} Legacy
+                    {company.parent} Legacy &middot;{' '}
+                    <span className="text-pure-white">{company.mantraLead}</span>{' '}
+                    <span className="text-brand-red font-semibold">{company.mantraHighlight}</span>
                   </span>
                   <h3 className="heading-md font-heading text-3xl sm:text-4xl text-pure-white mb-3">
                     Experience Centre, Salem
@@ -691,7 +706,7 @@ export default function Enquiry() {
                 <div className="space-y-6 text-sm font-body">
                   <div className="flex items-start gap-3.5">
                     <MapPin className="w-4 h-4 text-bronze shrink-0 mt-1" />
-                    <div className="space-y-1">
+                    <div className="space-y-2.5 w-full">
                       <p className="text-xs uppercase tracking-[0.16em] text-warm-gray">
                         Showroom Address
                       </p>
@@ -711,31 +726,38 @@ export default function Enquiry() {
                             source: 'enquiry_panel',
                           })
                         }
-                        className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-bronze hover:text-pure-white transition-colors pt-1"
+                        className="inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-pure-white hover:text-carbon text-pure-white px-5 py-3 text-xs font-body font-semibold uppercase tracking-[0.18em] transition-colors duration-300 shadow-lg w-full sm:w-auto"
                       >
-                        <span>Get Directions</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>GET DIRECTIONS</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
                     <Phone className="w-4 h-4 text-bronze shrink-0 mt-1" />
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.16em] text-warm-gray mb-1">
+                    <div className="space-y-1.5">
+                      <p className="text-xs uppercase tracking-[0.16em] text-warm-gray">
                         Direct Concierge
                       </p>
-                      <a
-                        href={`tel:+${company.contact.phoneClean}`}
-                        onClick={() =>
-                          trackEvent(events.PHONE_CLICK, {
-                            source: 'enquiry_panel',
-                          })
-                        }
-                        className="text-pure-white hover:text-bronze transition-colors text-base font-medium"
-                      >
-                        {company.contact.phone}
-                      </a>
+                      <div className="flex flex-col gap-1">
+                        {company.contact.phones.map((phoneItem) => (
+                          <a
+                            key={phoneItem.tel}
+                            href={`tel:${phoneItem.tel}`}
+                            onClick={() =>
+                              trackEvent(events.PHONE_CLICK, {
+                                source: 'enquiry_panel',
+                                phone: phoneItem.display,
+                              })
+                            }
+                            className="text-pure-white hover:text-bronze transition-colors text-base font-medium"
+                          >
+                            {phoneItem.display}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
@@ -763,7 +785,7 @@ export default function Enquiry() {
                       <p className="text-pure-white/90">
                         {company.contact.hours.weekdays}
                       </p>
-                      <p className="text-warm-gray text-xs mt-0.5">
+                      <p className="text-bronze text-xs mt-1 font-medium">
                         {company.contact.hours.weekend}
                       </p>
                     </div>
@@ -771,7 +793,7 @@ export default function Enquiry() {
                 </div>
               </div>
 
-              <div className="relative z-10 mt-10 pt-6 border-t border-warm-gray/20 space-y-4">
+              <div className="relative z-10 mt-10 pt-6 border-t border-warm-gray/20 space-y-3">
                 <a
                   href={WHATSAPP_CHAT_URL}
                   target="_blank"
@@ -790,7 +812,25 @@ export default function Enquiry() {
                   <ArrowUpRight className="w-4 h-4 text-warm-gray group-hover:text-bronze transition-colors" />
                 </a>
 
-                <div className="flex items-center gap-2 text-xs text-warm-gray">
+                <a
+                  href={company.contact.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent(events.INSTAGRAM_PROFILE_CLICK, {
+                      source: 'enquiry_panel',
+                    })
+                  }
+                  className="flex items-center justify-between w-full px-5 py-3.5 border border-warm-gray/25 hover:border-brand-red text-pure-white transition-colors duration-300 group"
+                >
+                  <span className="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em]">
+                    <InstagramGlyph className="w-4 h-4 text-brand-red" />
+                    <span>Instagram &bull; {company.contact.social.instagramHandle}</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-warm-gray group-hover:text-brand-red transition-colors" />
+                </a>
+
+                <div className="flex items-center gap-2 text-xs text-warm-gray pt-1">
                   <ShieldCheck className="w-4 h-4 text-bronze shrink-0" />
                   <span>
                     Personalized consultation &amp; site measurement in Salem &amp; region

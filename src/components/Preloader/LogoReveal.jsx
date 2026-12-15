@@ -100,7 +100,7 @@ const LogoReveal = forwardRef(function LogoReveal({ progress }, ref) {
         {/* Official KRAFT HOMES Wordmark with Brand Red H */}
         <div className="kh-wordmark-reveal kh-mask-reveal overflow-hidden">
           <img
-            src="/logo/kraft-homes-wordmark-dark.png"
+            src={company.logos.wordmarkOriginal}
             alt={company.name}
             className="h-7 sm:h-9 md:h-10 w-auto object-contain select-none"
           />
@@ -109,15 +109,16 @@ const LogoReveal = forwardRef(function LogoReveal({ progress }, ref) {
         {/* Official Tagline */}
         <div className="kh-tagline-reveal kh-mask-reveal mt-2.5 sm:mt-3 overflow-hidden">
           <img
-            src="/logo/kraft-homes-tagline-dark.png"
+            src={company.logos.taglineOriginal}
             alt={company.tagline}
             className="h-3 sm:h-3.5 md:h-4 w-auto object-contain select-none"
           />
         </div>
 
-        {/* Supporting Brand Message */}
-        <p className="kh-subtitle-reveal mt-3 sm:mt-4 font-heading italic text-base sm:text-xl text-carbon/75 tracking-wide opacity-0">
-          Crafting Spaces. Elevating Lifestyles.
+        {/* Official Company Mantra */}
+        <p className="kh-subtitle-reveal mt-3 sm:mt-4 font-heading text-lg sm:text-2xl text-carbon tracking-[0.06em] opacity-0">
+          {company.mantraLead}{' '}
+          <span className="text-brand-red font-semibold">{company.mantraHighlight}</span>
         </p>
 
         {/* Minimal Architectural Red Loading Progress Line (no fake percentages) */}

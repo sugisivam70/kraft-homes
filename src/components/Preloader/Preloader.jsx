@@ -53,8 +53,8 @@ export default function Preloader({ onHeroReveal, onComplete }) {
       document.querySelector('#home img')?.getAttribute('src');
 
     const assetsToCheck = [
-      '/logo/kraft-homes-wordmark-dark.png',
-      '/logo/kraft-homes-tagline-dark.png',
+      '/logo/kh-wordmark-original.png',
+      '/logo/kh-tagline-original.png',
       ...(preloadHref ? [preloadHref] : []),
     ];
 

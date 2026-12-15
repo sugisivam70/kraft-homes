@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SLIDE_INTERVAL_MS = 8000;
 const CROSSFADE_DURATION_MS = 1200;
 
-const HERO_SLIDES = [
+const BASE_HERO_SLIDES = [
   {
     id: 'slide-1',
     image: '/images/hero/hero-1.webp',
@@ -41,11 +41,25 @@ const HERO_SLIDES = [
     id: 'slide-4',
     image: '/images/hero/hero-4.webp',
     alt: 'Bespoke brushed stainless steel island kitchen paired with ash timber pocket-door coffee niche',
-    caption: 'Stainless Steel & Pocket-Door Atelier',
+    caption: 'Brushed Steel & Pocket-Door Atelier',
     fallbackGradient:
       'linear-gradient(145deg, #141414 0%, #1E1A17 38%, #342B22 72%, #141414 100%)',
   },
 ];
+
+const HERO_SLIDES = company.heroElevationImage
+  ? [
+      {
+        id: 'slide-elevation',
+        image: company.heroElevationImage,
+        alt: `${company.name} Experience Centre Building Elevation in ${company.location}`,
+        caption: `${company.name} — Salem Experience Centre`,
+        fallbackGradient:
+          'linear-gradient(135deg, #141414 0%, #241F1A 45%, #3B3128 80%, #181614 100%)',
+      },
+      ...BASE_HERO_SLIDES,
+    ]
+  : BASE_HERO_SLIDES;
 
 function Hero({ revealReady = true }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -248,23 +262,8 @@ function Hero({ revealReady = true }) {
         aria-hidden="true"
       />
 
-      {/* Refined Architectural Brand Stamp — Top Right below Header */}
-      <div className="pointer-events-none absolute top-24 right-6 sm:right-10 lg:right-20 z-30 hidden sm:flex items-center gap-3 px-4 py-2.5 bg-carbon/55 backdrop-blur-md border border-pure-white/15">
-        <img
-          src={company.logos.monogramLight}
-          alt=""
-          aria-hidden="true"
-          className="h-7 w-auto object-contain"
-        />
-        <div className="border-l border-pure-white/20 pl-3 leading-tight">
-          <p className="font-body text-[10px] font-semibold uppercase tracking-[0.22em] text-pure-white">
-            {company.name}
-          </p>
-          <p className="font-body text-[9px] uppercase tracking-[0.18em] text-bronze">
-            Salem Showroom
-          </p>
-        </div>
-      </div>
+      {/* Refined Architectural Brand Stamp — Top Right below Header (Ivory Plaque preserves Original Black Monogram) */}
+     
 
       {/* Subtle Hover Navigation Arrows */}
       <button
@@ -290,7 +289,10 @@ function Hero({ revealReady = true }) {
         <div ref={contentRef} className="max-w-5xl">
           <div className="hero-reveal mb-4 flex items-center gap-3 md:mb-5">
             <span className="h-px w-8 bg-bronze" aria-hidden="true" />
-            <p className="eyebrow text-bronze">CRAFTED FOR EXTRAORDINARY LIVING</p>
+            <p className="eyebrow text-ivory">
+              YOU DREAM.{' '}
+              <span className="text-brand-red font-bold">WE KRAFT.</span>
+            </p>
           </div>
 
           <h1 className="hero-reveal font-heading text-5xl font-light leading-[1.03] tracking-[-0.02em] text-pure-white md:text-7xl lg:text-8xl">

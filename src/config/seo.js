@@ -15,9 +15,9 @@ export const localBusinessSchema = {
   '@type': 'LocalBusiness',
   name: 'Kraft Homes',
   description:
-    'Premium modular kitchens, kitchen appliances, wardrobes, quartz surfaces and architectural hardware in Salem, Tamil Nadu.',
+    'Premium modular kitchens, kitchen appliances, wardrobes, quartz surfaces, architectural hardware and aluminium window solutions in Salem, Tamil Nadu. You Dream. We Kraft.',
   url: 'https://krafthomes.in',
-  telephone: '+919042834479',
+  telephone: ['+919042834479', '+919677780899'],
   email: 'krafthomessalem@gmail.com',
   address: {
     '@type': 'PostalAddress',
@@ -35,6 +35,10 @@ export const localBusinessSchema = {
       closes: '20:00',
     },
   ],
+  sameAs: [
+    'https://www.instagram.com/krafthomes_salem/',
+    'https://www.youtube.com/@krafthomes_salem',
+  ],
   priceRange: '₹₹₹',
   image: '/images/hero/hero-1.webp',
 };
@@ -46,13 +50,25 @@ export const organizationSchema = {
   url: 'https://krafthomes.in',
   logo: '/logo/kraft-homes-logo.png',
   description:
-    'Premium modular kitchens, kitchen appliances, wardrobes, quartz surfaces and architectural hardware in Salem, Tamil Nadu.',
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+919042834479',
-    contactType: 'customer service',
-    areaServed: 'Salem',
-    availableLanguage: ['English', 'Tamil'],
-  },
-  sameAs: ['https://www.instagram.com/krafthomes_salem/'],
+    'Premium modular kitchens, kitchen appliances, wardrobes, quartz surfaces, architectural hardware and aluminium window solutions in Salem, Tamil Nadu.',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+919042834479',
+      contactType: 'customer service',
+      areaServed: 'Salem',
+      availableLanguage: ['English', 'Tamil'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+919677780899',
+      contactType: 'sales',
+      areaServed: 'Salem',
+      availableLanguage: ['English', 'Tamil'],
+    },
+  ],
+  sameAs: [
+    'https://www.instagram.com/krafthomes_salem/',
+    'https://www.youtube.com/@krafthomes_salem',
+  ],
 };

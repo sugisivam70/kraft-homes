@@ -130,14 +130,14 @@ export default function KitchenExperience() {
             id={`hotspot-panel-title-${hotspot.id}-${isMobile ? 'mobile' : 'desktop'}`}
             className="heading-md text-2xl md:text-3xl text-carbon mt-1.5"
           >
-            {hotspot.label}
+            {hotspot.panelTitle || hotspot.label}
           </h3>
         </div>
 
         <button
           type="button"
           onClick={handleClose}
-          aria-label={`Close ${hotspot.label} details`}
+          aria-label={`Close ${hotspot.panelTitle || hotspot.label} details`}
           className="p-2 -mr-2 -mt-2 text-carbon/70 hover:text-brand-red transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red rounded-full cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
@@ -149,6 +149,19 @@ export default function KitchenExperience() {
       <p className="body-text text-sm text-carbon/80 leading-relaxed">
         {hotspot.description}
       </p>
+
+      {hotspot.highlights?.length > 0 && (
+        <ul className="mt-3.5 space-y-1.5 border-l-2 border-bronze/50 pl-3">
+          {hotspot.highlights.map((bullet) => (
+            <li
+              key={bullet}
+              className="font-body text-xs text-carbon/85 tracking-wide"
+            >
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="mt-6 pt-4 border-t border-carbon/10 flex items-center justify-between gap-3">
         <button

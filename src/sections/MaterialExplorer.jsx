@@ -75,12 +75,17 @@ function MaterialExplorer() {
 
   const handleConsultationClick = () => {
     trackEvent(events.PRODUCT_SELECT, {
-      product_category: 'Modular Kitchen',
+      product_category:
+        selectedMaterial.category === 'Quartz'
+          ? 'Quartz and Premium Surfaces'
+          : 'Modular Kitchens',
       material_finish: selectedMaterial.name,
       source: 'material_explorer',
     });
     navigateToEnquiry(
-      selectedMaterial.category === 'Quartz' ? 'Quartz Countertops' : 'Modular Kitchen',
+      selectedMaterial.category === 'Quartz'
+        ? 'Quartz and Premium Surfaces'
+        : 'Modular Kitchens',
       `Interested in exploring "${selectedMaterial.name}" (${selectedMaterial.category}) surface finish.`
     );
   };

@@ -52,7 +52,7 @@ const FILTER_OPTIONS = [
   'All Facilities',
   'Display Showroom',
   'Ongoing Site Work',
-  'Warehouse',
+  
 ];
 
 export default function Showroom() {
@@ -67,6 +67,8 @@ export default function Showroom() {
   const [failedImages, setFailedImages] = useState({});
 
   const ctaMagnetic = useMagneticButton(0.25);
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
 
   const filteredItems =
     activeFilter === 'All Facilities'
@@ -97,6 +99,24 @@ export default function Showroom() {
       return (prev + 1) % filteredItems.length;
     });
   }, [filteredItems.length]);
+
+  const handleTouchStart = (e) => {
+    if (!e.touches?.length) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || !e.changedTouches?.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - (touchStartY.current ?? 0);
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) showNext();
+      else showPrev();
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -194,9 +214,9 @@ export default function Showroom() {
 
           <p className="showroom-reveal body-text font-body text-base sm:text-lg text-carbon/75 mt-6 max-w-2xl">
             Behind every {company.name} kitchen in {company.location} stands an
-            integrated ecosystem — our display showroom, active ongoing site work
-            supervision, and organized warehouse staging — ensuring architectural
-            control from consultation to final handover.
+            integrated ecosystem — our Display Showroom, Ongoing Site Work execution,
+            and Warehouse infrastructure — ensuring precision from consultation to
+            final handover.
           </p>
         </header>
 
@@ -236,7 +256,7 @@ export default function Showroom() {
             </div>
 
             <p className="font-body text-xs tracking-widest uppercase text-warm-gray">
-              Actual facility photos being updated
+              Kovai Bypass Road &middot; Salem Experience Centre
             </p>
           </div>
         </div>
@@ -244,7 +264,7 @@ export default function Showroom() {
         {/* Masonry Gallery */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:auto-rows-[220px]"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:auto-rows-[minmax(300px,auto)]"
         >
           {filteredItems.map((item, idx) => {
             const IconComponent = ICON_BY_FACILITY[item.facility] || Building2;
@@ -265,7 +285,7 @@ export default function Showroom() {
                   type="button"
                   onClick={() => openLightbox(idx)}
                   aria-label={`Inspect ${item.title} (${item.facility})`}
-                  className="relative w-full h-full text-left flex flex-col justify-between p-6 sm:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-ivory cursor-pointer"
+                  className="relative w-full h-full text-left flex flex-col justify-between p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-ivory cursor-pointer"
                 >
                   {/* Visual Background */}
                   {hasImage ? (
@@ -324,18 +344,18 @@ export default function Showroom() {
                   </div>
 
                   {/* Bottom Row */}
-                  <div className="relative z-10 mt-auto pt-8">
-                    <p className="font-body text-[11px] uppercase tracking-[0.2em] text-bronze mb-1.5">
+                  <div className="relative z-10 mt-auto pt-4">
+                    <p className="font-body text-[11px] uppercase tracking-[0.2em] text-bronze mb-1">
                       {item.subtitle}
                     </p>
-                    <h3 className="font-heading text-2xl sm:text-3xl font-normal text-pure-white leading-tight group-hover:text-ivory transition-colors duration-300">
+                    <h3 className="font-heading text-2xl sm:text-[1.65rem] xl:text-3xl font-normal text-pure-white leading-tight group-hover:text-ivory transition-colors duration-300">
                       {item.title}
                     </h3>
-                    <p className="font-body text-xs sm:text-sm text-ivory/75 mt-2.5 line-clamp-2 leading-relaxed">
+                    <p className="font-body text-xs sm:text-sm text-ivory/75 mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
 
-                    <div className="mt-4 pt-3 border-t border-pure-white/10 flex items-center justify-between text-xs font-body text-ivory/70">
+                    <div className="mt-3.5 pt-3 border-t border-pure-white/10 flex items-center justify-between text-xs font-body text-ivory/70">
                       <span>{item.locationTag}</span>
                       <span className="inline-flex items-center gap-1 text-bronze group-hover:translate-x-1 transition-transform duration-300">
                         Explore <ArrowUpRight className="w-3.5 h-3.5" />
@@ -382,20 +402,42 @@ export default function Showroom() {
                 <p className="font-body text-sm text-carbon/60 mt-1">
                   {company.contact.hours.weekend}
                 </p>
-                <a
-                  href={`tel:+${company.contact.phoneClean}`}
-                  onClick={() =>
-                    trackEvent(events.PHONE_CLICK, { source: 'showroom_card' })
-                  }
-                  className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-carbon/80 hover:text-brand-red transition-colors mt-2"
-                >
-                  <Phone className="w-3.5 h-3.5 text-bronze" />
-                  {company.contact.phone}
-                </a>
+                <div className="flex flex-col gap-1.5 mt-2">
+                  {company.contact.phones.map((phoneItem) => (
+                    <a
+                      key={phoneItem.tel}
+                      href={`tel:${phoneItem.tel}`}
+                      onClick={() =>
+                        trackEvent(events.PHONE_CLICK, {
+                          source: 'showroom_card',
+                          phone: phoneItem.display,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-carbon/85 hover:text-brand-red transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-bronze shrink-0" />
+                      <span>{phoneItem.display}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-3.5">
+              <a
+                href={company.contact.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent(events.SHOWROOM_DIRECTIONS, { source: 'showroom_card' })
+                }
+                className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-brand-red text-pure-white font-body text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] rounded-sm hover:bg-carbon transition-colors duration-300 shadow-md"
+              >
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span>GET DIRECTIONS</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
               <a
                 href="#contact"
                 ref={ctaMagnetic.ref}
@@ -404,23 +446,9 @@ export default function Showroom() {
                 onClick={() =>
                   trackEvent(events.CONSULTATION_CLICK, { source: 'showroom_cta' })
                 }
-                className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-brand-red text-pure-white font-body text-xs sm:text-sm font-medium uppercase tracking-[0.16em] rounded-sm hover:bg-carbon transition-colors duration-300 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-carbon/20 text-carbon font-body text-xs uppercase tracking-[0.16em] rounded-sm hover:border-brand-red hover:text-brand-red transition-colors duration-300"
               >
-                Visit Our Showroom
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href={company.contact.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent(events.SHOWROOM_DIRECTIONS, { source: 'showroom_card' })
-                }
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-carbon/20 text-carbon font-body text-xs uppercase tracking-[0.14em] rounded-sm hover:border-bronze hover:text-bronze transition-colors duration-300"
-              >
-                <MapPin className="w-3.5 h-3.5 text-brand-red" />
-                Get Google Maps Directions
+                <span>Visit Our Showroom</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -450,7 +478,9 @@ export default function Showroom() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-sm bg-dark-surface border border-pure-white/15 shadow-2xl text-ivory"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative w-full max-w-4xl overflow-hidden rounded-sm bg-dark-surface border border-pure-white/15 shadow-2xl text-ivory touch-pan-y"
             >
               <button
                 type="button"

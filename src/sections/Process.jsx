@@ -1,33 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { processSteps } from '../data/process';
+import { company } from '../data/company';
+import JourneyIllustration from '../components/JourneyIllustrations';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Process() {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
-  const desktopLineRef = useRef(null);
+  const rowOneLineRef = useRef(null);
+  const rowTwoLineRef = useRef(null);
   const mobileLineRef = useRef(null);
+  const [activeStageIndex, setActiveStageIndex] = useState(0);
+
+  const rowOneSteps = processSteps.slice(0, 4);
+  const rowTwoSteps = processSteps.slice(4, 8);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      // Header reveal
       if (headerRef.current) {
         gsap.from(headerRef.current.children, {
-          y: 40,
+          y: 38,
           opacity: 0,
           duration: 0.9,
           stagger: 0.12,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 80%',
@@ -36,39 +43,73 @@ export default function Process() {
         });
       }
 
-      // Desktop horizontal connecting line + staggered steps
-      const desktopSteps = gsap.utils.toArray('.process-step-desktop');
-      if (desktopLineRef.current) {
-        gsap.from(desktopLineRef.current, {
+      // Row 1 (01–04) Progressive Red Timeline & Staggered Reveal
+      if (rowOneLineRef.current) {
+        gsap.from(rowOneLineRef.current, {
           scaleX: 0,
           transformOrigin: 'left center',
-          duration: 1.4,
+          duration: 1.2,
           ease: 'power3.inOut',
           scrollTrigger: {
-            trigger: '.process-desktop-timeline',
-            start: 'top 78%',
+            trigger: '.journey-desktop-row-1',
+            start: 'top 80%',
             toggleActions: 'play none none none',
           },
         });
       }
 
-      if (desktopSteps.length) {
-        gsap.from(desktopSteps, {
-          y: 45,
+      const rowOneCards = gsap.utils.toArray('.journey-card-row-1');
+      if (rowOneCards.length) {
+        gsap.from(rowOneCards, {
+          y: 36,
           opacity: 0,
           duration: 0.85,
-          stagger: 0.14,
+          stagger: 0.12,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.process-desktop-timeline',
-            start: 'top 78%',
+            trigger: '.journey-desktop-row-1',
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+            onEnter: () => setActiveStageIndex(3),
+          },
+        });
+      }
+
+      // Row 2 (05–08) Progressive Red Timeline & Staggered Reveal
+      if (rowTwoLineRef.current) {
+        gsap.from(rowTwoLineRef.current, {
+          scaleX: 0,
+          transformOrigin: 'left center',
+          duration: 1.2,
+          ease: 'power3.inOut',
+          scrollTrigger: {
+            trigger: '.journey-desktop-row-2',
+            start: 'top 82%',
             toggleActions: 'play none none none',
           },
         });
       }
 
-      // Mobile vertical connecting line + staggered steps
-      const mobileSteps = gsap.utils.toArray('.process-step-mobile');
+      const rowTwoCards = gsap.utils.toArray('.journey-card-row-2');
+      if (rowTwoCards.length) {
+        gsap.from(rowTwoCards, {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.journey-desktop-row-2',
+            start: 'top 82%',
+            toggleActions: 'play none none none',
+            onEnter: () => setActiveStageIndex(7),
+          },
+        });
+      }
+
+      // Mobile Vertical Connecting Red Timeline
       if (mobileLineRef.current) {
         gsap.from(mobileLineRef.current, {
           scaleY: 0,
@@ -76,41 +117,119 @@ export default function Process() {
           duration: 1.4,
           ease: 'power3.inOut',
           scrollTrigger: {
-            trigger: '.process-mobile-timeline',
-            start: 'top 80%',
+            trigger: '.journey-mobile-timeline',
+            start: 'top 82%',
             toggleActions: 'play none none none',
           },
         });
       }
 
-      if (mobileSteps.length) {
-        gsap.from(mobileSteps, {
-          x: -20,
-          y: 25,
+      const mobileCards = gsap.utils.toArray('.journey-step-mobile');
+      mobileCards.forEach((card, idx) => {
+        gsap.from(card, {
+          x: -18,
+          y: 22,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
+          duration: 0.7,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.process-mobile-timeline',
-            start: 'top 80%',
+            trigger: card,
+            start: 'top 85%',
             toggleActions: 'play none none none',
+            onEnter: () => setActiveStageIndex(idx),
           },
         });
-      }
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
+  const renderDesktopRow = (steps, offsetIndex, rowClass, lineRef) => (
+    <div className={`${rowClass} relative`}>
+      {/* Progressive Connecting Red Line */}
+      <div
+        aria-hidden="true"
+        className="absolute top-[5.6rem] left-[12.5%] right-[12.5%] h-[1.5px] bg-light-gray"
+      >
+        <div
+          ref={lineRef}
+          className="h-full w-full bg-gradient-to-r from-brand-red via-brand-red/85 to-bronze"
+        />
+      </div>
+
+      <ol className="grid grid-cols-4 gap-6 xl:gap-8 list-none p-0 m-0">
+        {steps.map((step, localIdx) => {
+          const globalIndex = offsetIndex + localIdx;
+          const isHighlighted = globalIndex <= activeStageIndex;
+
+          return (
+            <li
+              key={step.number}
+              onMouseEnter={() => setActiveStageIndex(globalIndex)}
+              className={`${
+                offsetIndex === 0 ? 'journey-card-row-1' : 'journey-card-row-2'
+              } group relative flex flex-col border bg-ivory/45 p-6 transition-all duration-400 hover:bg-pure-white hover:border-brand-red/60 hover:shadow-lg ${
+                isHighlighted ? 'border-bronze/55 bg-pure-white/95' : 'border-light-gray'
+              }`}
+            >
+              {/* Top Row: Step Number & Bespoke Stage Illustration */}
+              <div className="flex items-center justify-between gap-3 h-16 mb-3">
+                <span
+                  aria-hidden="true"
+                  className={`font-heading text-5xl xl:text-6xl font-light leading-none tracking-tight transition-colors duration-300 select-none ${
+                    isHighlighted
+                      ? 'text-brand-red'
+                      : 'text-brand-red/30 group-hover:text-brand-red'
+                  }`}
+                >
+                  {step.number}
+                </span>
+
+                <JourneyIllustration
+                  stageNumber={step.number}
+                  isActive={isHighlighted}
+                />
+              </div>
+
+              {/* Timeline Node on Connecting Track */}
+              <div className="relative z-10 flex items-center h-6 mb-4">
+                <span
+                  className={`relative flex items-center justify-center w-4 h-4 rounded-full bg-pure-white border-2 transition-all duration-300 ${
+                    isHighlighted
+                      ? 'border-brand-red scale-110'
+                      : 'border-bronze group-hover:border-brand-red group-hover:scale-110'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-red" />
+                </span>
+              </div>
+
+              {/* Stage Title & Copy */}
+              <div>
+                <span className="sr-only">Stage {step.number}: </span>
+                <h3 className="font-body text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-carbon mb-2.5 group-hover:text-brand-red transition-colors">
+                  {step.title}
+                </h3>
+                <p className="font-body text-sm font-light leading-relaxed text-carbon/75">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+
   return (
     <section
-      id="process"
+      id="journey"
       ref={sectionRef}
-      aria-labelledby="process-heading"
+      aria-labelledby="journey-heading"
       className="relative bg-pure-white text-carbon py-24 md:py-32 overflow-hidden"
     >
-      {/* Subtle architectural background accent */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-light-gray to-transparent"
@@ -118,139 +237,104 @@ export default function Process() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <header
-          ref={headerRef}
-          className="max-w-3xl mb-16 md:mb-24"
-        >
-          <p className="eyebrow text-bronze mb-4 flex items-center gap-3">
-            <span className="inline-block w-8 h-px bg-bronze" aria-hidden="true" />
-            <span>The Kraft Homes Journey</span>
+        <header ref={headerRef} className="max-w-3xl mb-14 md:mb-20">
+          <p className="eyebrow text-brand-red font-semibold mb-4 flex items-center gap-3">
+            <span className="inline-block w-8 h-[1.5px] bg-brand-red" aria-hidden="true" />
+            <span>THE KRAFT HOMES JOURNEY</span>
           </p>
 
           <h2
-            id="process-heading"
+            id="journey-heading"
             className="font-heading text-4xl md:text-6xl font-light tracking-tight leading-[1.08] text-carbon"
           >
-            From Your Vision to Your Dream Home.
+            Your Dream Home Interior, Step by Step.
           </h2>
 
-          <p className="body-text text-carbon/70 text-base md:text-lg mt-6 max-w-2xl">
-            Every space follows a disciplined, transparent six-stage workflow—from
-            your initial showroom consultation in Salem to precision installation
-            and final handover.
+          <p className="body-text text-carbon/75 text-base md:text-lg mt-6 max-w-2xl">
+            From understanding your dreams to providing dedicated after-sales care,
+            our eight-stage journey ensures a thoughtfully planned and personalized
+            interior experience.
           </p>
         </header>
 
-        {/* Desktop Horizontal Timeline (lg+) */}
-        <div className="process-desktop-timeline hidden lg:block relative">
-          {/* Connecting track aligned to the indicator dots */}
-          <div
-            aria-hidden="true"
-            className="absolute top-[6.25rem] left-[8.333%] right-[8.333%] h-px bg-light-gray"
-          >
-            <div
-              ref={desktopLineRef}
-              className="h-full w-full bg-gradient-to-r from-brand-red via-bronze to-carbon/40"
-            />
-          </div>
-
-          <ol className="grid grid-cols-6 gap-6 xl:gap-8 list-none p-0 m-0">
-            {processSteps.map((step) => (
-              <li
-                key={step.number}
-                className="process-step-desktop group relative flex flex-col"
-              >
-                {/* Large Decorative Step Number */}
-                <div className="h-20 flex items-end pb-3">
-                  <span
-                    aria-hidden="true"
-                    className="font-heading text-7xl font-light leading-none tracking-tight text-brand-red/20 transition-colors duration-500 group-hover:text-brand-red/45 select-none"
-                  >
-                    {step.number}
-                  </span>
-                </div>
-
-                {/* Timeline Node */}
-                <div className="relative z-10 flex items-center h-10 mb-6">
-                  <span className="relative flex items-center justify-center w-4 h-4 rounded-full bg-pure-white border border-bronze transition-all duration-300 group-hover:border-brand-red group-hover:scale-125">
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-red transition-transform duration-300 group-hover:scale-110" />
-                  </span>
-                </div>
-
-                {/* Step Details */}
-                <div className="pr-2">
-                  <span className="sr-only">Step {step.number}: </span>
-                  <h3 className="font-heading text-2xl font-medium leading-snug text-carbon mb-3 transition-colors duration-300 group-hover:text-brand-red">
-                    {step.title}
-                  </h3>
-                  <p className="font-body text-sm font-light leading-relaxed text-carbon/70">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        {/* Desktop 4-Column, 2-Row Connected Architectural Timeline (lg+) */}
+        <div className="hidden lg:flex flex-col gap-10">
+          {renderDesktopRow(rowOneSteps, 0, 'journey-desktop-row-1', rowOneLineRef)}
+          {renderDesktopRow(rowTwoSteps, 4, 'journey-desktop-row-2', rowTwoLineRef)}
         </div>
 
-        {/* Mobile & Tablet Vertical Timeline (< lg) */}
-        <div className="process-mobile-timeline lg:hidden relative">
-          {/* Vertical connecting line on left */}
+        {/* Mobile & Tablet Vertical Connected Timeline (< lg) */}
+        <div className="journey-mobile-timeline lg:hidden relative">
           <div
             aria-hidden="true"
-            className="absolute top-4 bottom-4 left-4 sm:left-5 w-px bg-light-gray"
+            className="absolute top-4 bottom-4 left-4 sm:left-5 w-[1.5px] bg-light-gray"
           >
             <div
               ref={mobileLineRef}
-              className="w-full h-full bg-gradient-to-b from-brand-red via-bronze to-carbon/30"
+              className="w-full h-full bg-gradient-to-b from-brand-red via-brand-red/80 to-bronze"
             />
           </div>
 
-          <ol className="space-y-10 sm:space-y-12 list-none p-0 m-0">
-            {processSteps.map((step) => (
-              <li
-                key={step.number}
-                className="process-step-mobile group relative pl-12 sm:pl-16"
-              >
-                {/* Timeline Node on Left Line */}
-                <div
-                  aria-hidden="true"
-                  className="absolute left-4 sm:left-5 top-3 -translate-x-1/2 z-10 flex items-center justify-center w-4 h-4 rounded-full bg-pure-white border border-bronze transition-colors duration-300 group-hover:border-brand-red"
+          <ol className="space-y-8 sm:space-y-10 list-none p-0 m-0">
+            {processSteps.map((step, idx) => {
+              const isHighlighted = idx <= activeStageIndex;
+              return (
+                <li
+                  key={step.number}
+                  className="journey-step-mobile group relative pl-12 sm:pl-16"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-red" />
-                </div>
-
-                <div className="border-b border-light-gray/80 pb-8 group-last:border-b-0 group-last:pb-0">
-                  <span
+                  <div
                     aria-hidden="true"
-                    className="block font-heading text-6xl sm:text-7xl font-light leading-none text-brand-red/20 mb-2 select-none"
+                    className={`absolute left-4 sm:left-5 top-4 -translate-x-1/2 z-10 flex items-center justify-center w-4 h-4 rounded-full bg-pure-white border-2 ${
+                      isHighlighted ? 'border-brand-red' : 'border-bronze'
+                    }`}
                   >
-                    {step.number}
-                  </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-red" />
+                  </div>
 
-                  <span className="sr-only">Step {step.number}: </span>
-                  <h3 className="font-heading text-2xl sm:text-3xl font-medium leading-snug text-carbon mb-2.5">
-                    {step.title}
-                  </h3>
+                  <div className="border border-light-gray bg-ivory/45 p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-4 mb-3">
+                      <span
+                        aria-hidden="true"
+                        className="font-heading text-5xl font-light leading-none text-brand-red select-none"
+                      >
+                        {step.number}
+                      </span>
+                      <JourneyIllustration stageNumber={step.number} isActive />
+                    </div>
 
-                  <p className="font-body text-sm sm:text-base font-light leading-relaxed text-carbon/70 max-w-xl">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
+                    <span className="sr-only">Stage {step.number}: </span>
+                    <h3 className="font-body text-sm font-bold uppercase tracking-[0.16em] text-carbon mb-2">
+                      {step.title}
+                    </h3>
+
+                    <p className="font-body text-sm font-light leading-relaxed text-carbon/75">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
 
-        {/* Editorial Bottom Bar */}
-        <div className="mt-16 md:mt-20 pt-8 border-t border-light-gray flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="font-body text-sm font-light text-carbon/65">
-            Dedicated manufacturing facility, display showroom &amp; trained installation team under one roof.
-          </p>
+        {/* Closing Signature Mantra Banner */}
+        <div className="mt-16 md:mt-20 pt-8 border-t border-light-gray flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="space-y-1">
+            <p className="font-heading italic text-xl md:text-2xl text-carbon/75">
+              Because your dream matters to us...
+            </p>
+            <p className="font-heading text-3xl md:text-4xl font-medium tracking-tight text-carbon">
+              {company.mantraLead}{' '}
+              <span className="text-brand-red">{company.mantraHighlight}</span>
+            </p>
+          </div>
+
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2 font-body text-xs font-medium uppercase tracking-[0.18em] text-carbon hover:text-brand-red transition-colors duration-300 self-start sm:self-auto"
+            className="group inline-flex items-center gap-2.5 bg-carbon text-pure-white hover:bg-brand-red px-6 py-3.5 font-body text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-300 self-start md:self-auto"
           >
-            <span>Book a Consultation</span>
+            <span>Start Your Journey</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </div>

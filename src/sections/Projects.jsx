@@ -12,8 +12,12 @@ import {
   Sparkles,
   Image as ImageIcon,
   SlidersHorizontal,
+  Play,
+  ExternalLink,
 } from 'lucide-react';
-import { projects, projectCategories } from '../data/projects';
+import InstagramGlyph from '../components/InstagramGlyph';
+import { projects, projectCategories, projectReels } from '../data/projects';
+import { company } from '../data/company';
 import { navigateToEnquiry } from '../utils/whatsapp';
 import { events, trackEvent } from '../config/tracking';
 
@@ -370,10 +374,25 @@ export default function Projects() {
             </h2>
           </div>
 
-          <p className="projects-header-reveal body-text text-sm md:text-base text-warm-gray max-w-md">
-            Actual residential project photographs and project documentation supplied by
-            Kraft Homes are published directly in this portfolio.
-          </p>
+          <div className="space-y-4 max-w-md">
+            <p className="projects-header-reveal body-text text-sm md:text-base text-warm-gray">
+              Actual residential modular kitchens, custom wardrobes, appliance
+              installations, and home interiors crafted by Kraft Homes.
+            </p>
+            <a
+              href={company.contact.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent(events.INSTAGRAM_PROFILE_CLICK, { source: 'projects_header' })
+              }
+              className="projects-header-reveal inline-flex items-center gap-2 text-xs font-body uppercase tracking-[0.18em] text-bronze hover:text-pure-white transition-colors"
+            >
+              <InstagramGlyph className="w-4 h-4 text-brand-red" />
+              <span>{company.contact.social.instagramHandle}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         {/* Category Filter Tabs */}
@@ -576,6 +595,123 @@ export default function Projects() {
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* Instagram Project Reels Subsection */}
+        <div className="mt-20 md:mt-28 pt-16 border-t border-pure-white/10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 mb-4">
+                <InstagramGlyph className="w-4 h-4 text-brand-red" />
+                <span className="eyebrow text-bronze">Project Walkthroughs &bull; Reels</span>
+              </div>
+              <h3 className="font-heading text-3xl sm:text-5xl font-light text-pure-white tracking-tight">
+                Experience Our Projects in Motion.
+              </h3>
+            </div>
+            <p className="body-text text-sm md:text-base text-warm-gray max-w-md">
+              Explore our completed spaces through exclusive project walkthroughs and
+              interior showcases.
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-10">
+            {projectReels.map((reel) => (
+              <article
+                key={reel.id}
+                className="group relative flex flex-col bg-dark-surface border border-pure-white/15 hover:border-bronze/60 transition-colors duration-400 overflow-hidden"
+              >
+                <a
+                  href={reel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent(events.INSTAGRAM_REEL_CLICK, {
+                      reel_id: reel.id,
+                      reel_url: reel.url,
+                    })
+                  }
+                  aria-label={`${reel.label} — Watch on Instagram`}
+                  className="relative block aspect-[9/16] w-full overflow-hidden bg-carbon"
+                >
+                  <img
+                    src={reel.poster}
+                    alt={reel.posterAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/25 to-carbon/45"
+                  />
+
+                  {/* Top Badges */}
+                  <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-carbon/80 backdrop-blur-md border border-pure-white/15 text-[10px] font-body uppercase tracking-[0.18em] text-ivory">
+                      <InstagramGlyph className="w-3 h-3 text-brand-red" />
+                      <span>{reel.label}</span>
+                    </span>
+                    <span className="text-[10px] font-body uppercase tracking-[0.18em] text-bronze bg-carbon/75 px-2.5 py-1 border border-bronze/25">
+                      {company.contact.social.instagramHandle}
+                    </span>
+                  </div>
+
+                  {/* Centered Refined Play Indicator */}
+                  <div className="absolute inset-0 z-10 flex items-center justify-center">
+                    <span className="flex items-center justify-center w-16 h-16 rounded-full bg-pure-white/95 text-carbon shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-red group-hover:text-pure-white">
+                      <Play className="w-5 h-5 fill-current translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  {/* Bottom Details */}
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-5 space-y-3">
+                    <p className="font-heading text-2xl text-pure-white leading-snug">
+                      {reel.caption}
+                    </p>
+                    <span className="inline-flex w-full items-center justify-center gap-2 bg-brand-red group-hover:bg-pure-white group-hover:text-carbon text-pure-white px-4 py-3 text-xs font-body font-semibold uppercase tracking-[0.18em] transition-colors duration-300">
+                      <InstagramGlyph className="w-3.5 h-3.5" />
+                      <span>Watch on Instagram</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Highlighted Kraft Homes Instagram Profile CTA Banner */}
+        <div className="mt-16 md:mt-20 border border-bronze/35 bg-gradient-to-br from-dark-surface via-carbon to-[#241D17] p-8 sm:p-10 lg:p-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2.5 text-xs font-body uppercase tracking-[0.2em] text-bronze">
+                <InstagramGlyph className="w-4 h-4 text-brand-red" />
+                <span>Official Instagram &bull; {company.contact.social.instagramHandle}</span>
+              </div>
+              <h3 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-light text-pure-white tracking-tight">
+                More Inspiration. More Possibilities.
+              </h3>
+              <p className="body-text text-sm sm:text-base text-ivory/75">
+                Discover our latest projects, premium kitchen designs, interior
+                inspirations and showroom updates on Instagram.
+              </p>
+            </div>
+
+            <a
+              href={company.contact.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent(events.INSTAGRAM_PROFILE_CLICK, { source: 'projects_banner_cta' })
+              }
+              className="shrink-0 inline-flex items-center justify-center gap-3 bg-brand-red hover:bg-pure-white hover:text-carbon text-pure-white px-7 py-4 text-xs font-body font-semibold uppercase tracking-[0.18em] transition-colors duration-300 shadow-lg"
+            >
+              <InstagramGlyph className="w-4 h-4" />
+              <span>Follow Us on Instagram &bull; {company.contact.social.instagramHandle}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 

@@ -79,7 +79,7 @@ export const materials = [
     tintOpacity: 0.38,
     image: '/images/materials/stainless-steel.webp',
     description:
-      'Architectural brushed stainless steel finish inspired by Jindal Steel kitchen craftsmanship and commercial durability.',
+      'Architectural brushed stainless steel finish engineered for sleek culinary durability and modern European minimalism.',
   },
   {
     id: 'high-gloss-white',

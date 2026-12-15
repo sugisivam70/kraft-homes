@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Heart, Lightbulb, Users } from 'lucide-react';
-import { company } from '../data/company';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Heart, Lightbulb, Users } from "lucide-react";
+import { company } from "../data/company";
 import {
   animateTextReveal,
   animateImageReveal,
   animateFadeInUp,
   animateLine,
-} from '../animations/gsapAnimations';
+} from "../animations/gsapAnimations";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const VALUE_ICONS = {
   Integrity: Heart,
   Innovation: Lightbulb,
-  'Customer-Centricity': Users,
+  "Customer-Centricity": Users,
 };
 
 export default function About() {
@@ -32,12 +32,13 @@ export default function About() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (textGroupRef.current) {
-        const textItems = textGroupRef.current.querySelectorAll('.about-stagger');
+        const textItems =
+          textGroupRef.current.querySelectorAll(".about-stagger");
         if (textItems.length) {
           animateTextReveal(textItems, textGroupRef.current, {
             stagger: 0.14,
             duration: 0.95,
-            start: 'top 82%',
+            start: "top 82%",
           });
         }
       }
@@ -45,40 +46,40 @@ export default function About() {
       if (imageWrapRef.current) {
         animateImageReveal(imageWrapRef.current, imageWrapRef.current, {
           duration: 1.25,
-          start: 'top 78%',
+          start: "top 78%",
         });
       }
 
       if (specializationsRef.current) {
         const specItems =
-          specializationsRef.current.querySelectorAll('.spec-item');
+          specializationsRef.current.querySelectorAll(".spec-item");
         if (specItems.length) {
           animateFadeInUp(specItems, specializationsRef.current, {
             y: 24,
             stagger: 0.06,
             duration: 0.7,
-            start: 'top 85%',
+            start: "top 85%",
           });
         }
       }
 
       if (valuesRef.current) {
-        const valueCards = valuesRef.current.querySelectorAll('.value-card');
+        const valueCards = valuesRef.current.querySelectorAll(".value-card");
         if (valueCards.length) {
           animateFadeInUp(valueCards, valuesRef.current, {
             y: 32,
             stagger: 0.12,
             duration: 0.8,
-            start: 'top 85%',
+            start: "top 85%",
           });
         }
       }
 
       if (dividerRef.current) {
         animateLine(dividerRef.current, dividerRef.current, {
-          origin: 'left center',
+          origin: "left center",
           duration: 1.1,
-          start: 'top 90%',
+          start: "top 90%",
         });
       }
     }, sectionRef);
@@ -95,7 +96,7 @@ export default function About() {
     >
       {/* Subtle architectural watermark monogram */}
       <img
-        src={logos.monogramDark}
+        src={logos.monogramOriginal}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -right-10 top-16 h-72 w-auto opacity-[0.03] select-none hidden lg:block"
@@ -107,10 +108,11 @@ export default function About() {
           {/* Left Column: Editorial Narrative (5 columns) */}
           <div ref={textGroupRef} className="lg:col-span-5 flex flex-col">
             <div className="about-stagger flex items-center gap-3 mb-5">
-              <span className="inline-block w-8 h-px bg-brand-red" aria-hidden="true" />
-              <p className="eyebrow text-bronze">
-                An Extension of {parent}
-              </p>
+              <span
+                className="inline-block w-8 h-px bg-brand-red"
+                aria-hidden="true"
+              />
+              <p className="eyebrow text-bronze">An Extension of {parent}</p>
             </div>
 
             <h2
@@ -126,15 +128,24 @@ export default function About() {
               <p className="text-carbon/75">{about.whyChooseUs}</p>
             </div>
 
-            {/* Vision Callout */}
-            <blockquote className="about-stagger border-l border-bronze pl-5 py-1 mb-10">
+            {/* Vision & Mantra Callout */}
+            <blockquote className="about-stagger border-l-2 border-brand-red pl-5 py-1 mb-10 space-y-2">
               <p className="font-heading italic text-xl md:text-2xl text-carbon leading-snug">
                 &ldquo;{about.vision}&rdquo;
+              </p>
+              <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-carbon">
+                {company.mantraLead}{" "}
+                <span className="text-brand-red">
+                  {company.mantraHighlight}
+                </span>
               </p>
             </blockquote>
 
             {/* Capabilities & Infrastructure from company.js */}
-            <div ref={specializationsRef} className="pt-6 border-t border-light-gray">
+            <div
+              ref={specializationsRef}
+              className="pt-6 border-t border-light-gray"
+            >
               <p className="eyebrow text-warm-gray mb-4">
                 Craft &amp; Infrastructure
               </p>
@@ -194,13 +205,22 @@ export default function About() {
                 aria-hidden="true"
               />
 
-              {/* Top-left Official Brand Lockup Stamp on Ivory Plaque */}
-              <div className="absolute top-5 left-5 sm:top-6 sm:left-6 bg-pure-white/95 backdrop-blur-md px-4 py-2.5 shadow-lg border border-carbon/10">
+              <div className="pointer-events-none absolute top-24 right-6 sm:right-10 lg:right-20 z-30 hidden sm:flex items-center gap-3 px-4 py-2.5 bg-ivory/95 backdrop-blur-md border border-bronze/35 shadow-xl">
                 <img
-                  src={logos.headerDark}
-                  alt={`${company.name} Logo`}
-                  className="h-7 sm:h-8 w-auto object-contain"
+                  src={company.logos.monogramOriginal}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-7 w-auto object-contain"
                 />
+                <div className="border-l border-carbon/15 pl-3 leading-tight">
+                  <p className="font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-carbon">
+                    {company.mantraLead}{" "}
+                    <span className="text-brand-red font-bold">
+                      {company.mantraHighlight}
+                    </span>
+                  </p>
+                 
+                </div>
               </div>
 
               {/* Editorial Caption Strip */}
@@ -208,7 +228,7 @@ export default function About() {
                 <div>
                   <p className="eyebrow text-bronze mb-1">{location}</p>
                   <p className="font-heading text-xl md:text-2xl font-normal tracking-wide">
-                    {about.infrastructure.join(' · ')}
+                    {about.infrastructure.join(" · ")}
                   </p>
                 </div>
                 <span className="font-body text-[11px] uppercase tracking-[0.2em] text-ivory/90 border border-pure-white/25 px-3 py-1.5 backdrop-blur-sm bg-carbon/45">
@@ -232,7 +252,10 @@ export default function About() {
                 className="value-card group flex items-start gap-4"
               >
                 <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-bronze/40 bg-pure-white/60 text-bronze transition-colors duration-300 group-hover:border-brand-red group-hover:text-brand-red">
-                  <IconComponent className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+                  <IconComponent
+                    className="h-4 w-4 stroke-[1.5]"
+                    aria-hidden="true"
+                  />
                 </div>
                 <div>
                   <h3 className="font-heading text-2xl font-medium text-carbon mb-1.5">
@@ -255,7 +278,7 @@ export default function About() {
             aria-hidden="true"
           />
           <img
-            src={logos.monogramDark}
+            src={logos.monogramOriginal}
             alt=""
             aria-hidden="true"
             className="h-7 w-auto opacity-30"

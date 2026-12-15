@@ -1,34 +1,44 @@
-// Design-to-Installation Process
+// The Kraft Homes Journey — Official 8-Stage Workflow
 
 export const processSteps = [
   {
     number: '01',
-    title: 'Personal Consultation',
-    description: 'Understand your requirements, preferences and lifestyle to create the perfect foundation for your dream space.',
+    title: 'WE UNDERSTAND',
+    description: 'We listen to your dreams and requirements.',
   },
   {
     number: '02',
-    title: 'Design & Planning',
-    description: 'Develop a customized layout based on your space, functionality needs and aesthetic preferences.',
+    title: 'WE PLAN',
+    description: 'We plan your project, quotation and site measurements.',
   },
   {
     number: '03',
-    title: 'Material & Product Selection',
-    description: 'Choose the perfect finishes, appliances and hardware from our curated collection of premium brands.',
+    title: 'WE DESIGN',
+    description: 'We bring your ideas to life with 2D and 3D designs.',
   },
   {
     number: '04',
-    title: 'Manufacturing & Preparation',
-    description: 'Prepare your customized interior solutions with meticulous attention to detail at our manufacturing facility.',
+    title: 'YOU APPROVE',
+    description: 'You finalise and approve your dream design.',
   },
   {
     number: '05',
-    title: 'Professional Installation',
-    description: 'Expert installation and finishing by our trained professionals ensuring precision in every detail.',
+    title: 'WE GET THINGS READY',
+    description: 'We prepare materials, production and everything needed.',
   },
   {
     number: '06',
-    title: 'Final Handover',
-    description: 'Deliver the completed space to you, ready to transform your everyday living experience.',
+    title: 'WE INSTALL',
+    description: 'Our team brings your dream interiors to life.',
+  },
+  {
+    number: '07',
+    title: 'WE HAND OVER',
+    description: 'We inspect, complete and hand over your space.',
+  },
+  {
+    number: '08',
+    title: 'WE CARE',
+    description: 'Our after-sales team stays with you.',
   },
 ];

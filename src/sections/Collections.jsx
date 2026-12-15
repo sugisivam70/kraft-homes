@@ -27,7 +27,15 @@ const COLLECTION_GRADIENTS = {
 function CollectionCard({ collection, index }) {
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [activeViewIdx, setActiveViewIdx] = useState(0);
   const magneticProps = useMagneticButton(0.2);
+
+  const views = collection.galleryViews?.length ? collection.galleryViews : null;
+  const activeView = views ? views[activeViewIdx] || views[0] : null;
+  const activeImageSrc = activeView ? activeView.image : collection.image;
+  const activeImageAlt = activeView
+    ? activeView.alt
+    : collection.imageAlt || `${collection.title} — ${collection.subtitle}`;
 
   const isEven = index % 2 === 0;
   const isImageLeft = isEven;
@@ -99,8 +107,8 @@ function CollectionCard({ collection, index }) {
               {/* Collection Photography */}
               {!imageError && (
                 <img
-                  src={collection.image}
-                  alt={collection.imageAlt || `${collection.title} — ${collection.subtitle}`}
+                  src={activeImageSrc}
+                  alt={activeImageAlt}
                   loading="lazy"
                   decoding="async"
                   onLoad={() => setImageLoaded(true)}
@@ -119,9 +127,45 @@ function CollectionCard({ collection, index }) {
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-4 left-4 z-20 px-3 py-1 bg-carbon/80 backdrop-blur-md border border-bronze/30 text-ivory text-[11px] tracking-[0.2em] uppercase font-body"
               >
-                {formattedIndex} / {collection.enquiryCategory}
+                {formattedIndex} / {activeView ? activeView.label : collection.enquiryCategory}
               </div>
             </div>
+
+            {views && (
+              <div
+                role="tablist"
+                aria-label={`${collection.title} architectural views`}
+                className="mt-3 flex flex-wrap gap-2"
+              >
+                {views.map((view, vIdx) => {
+                  const isViewActive = vIdx === activeViewIdx;
+                  return (
+                    <button
+                      key={view.label}
+                      type="button"
+                      role="tab"
+                      aria-selected={isViewActive}
+                      onClick={() => {
+                        setImageError(false);
+                        setImageLoaded(false);
+                        setActiveViewIdx(vIdx);
+                      }}
+                      className={`px-3 py-1.5 text-[11px] font-body uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+                        isViewActive
+                          ? isEven
+                            ? 'bg-carbon text-ivory border-carbon'
+                            : 'bg-ivory text-carbon border-ivory'
+                          : isEven
+                            ? 'border-carbon/20 text-carbon/70 hover:border-brand-red'
+                            : 'border-ivory/20 text-ivory/75 hover:border-bronze'
+                      }`}
+                    >
+                      {view.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Asymmetric Editorial Content (40% width on desktop) */}
@@ -255,7 +299,7 @@ function CollectionCard({ collection, index }) {
             )}
 
             {/* Enquiry CTA */}
-            <div data-stagger>
+            <div data-stagger className="flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
                 onClick={handleEnquiryClick}
@@ -273,6 +317,30 @@ function CollectionCard({ collection, index }) {
                   className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                 />
               </a>
+
+              {collection.id === 'hardware' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent(events.COLLECTION_ENQUIRY, {
+                      collection_id: 'sinks-and-faucets',
+                      category: 'Sinks and Faucets',
+                    });
+                    navigateToEnquiry(
+                      'Sinks and Faucets',
+                      'Interested in Premium Sinks and Kitchen Faucets.'
+                    );
+                  }}
+                  className={`inline-flex items-center gap-1.5 text-xs font-body font-medium uppercase tracking-[0.16em] underline underline-offset-4 transition-colors cursor-pointer ${
+                    isEven
+                      ? 'text-carbon/75 hover:text-brand-red'
+                      : 'text-ivory/80 hover:text-bronze'
+                  }`}
+                >
+                  <span>Enquire Sinks &amp; Faucets</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         </div>
