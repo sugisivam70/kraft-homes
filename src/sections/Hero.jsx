@@ -2,64 +2,40 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Sun, Moon } from 'lucide-react';
 import { company, navigation } from '../data/company';
 import { useMagneticButton } from '../hooks/useMagneticButton';
 import { events, trackEvent } from '../config/tracking';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SLIDE_INTERVAL_MS = 8000;
-const CROSSFADE_DURATION_MS = 1200;
+const SLIDE_INTERVAL_MS = 3000;
+const CROSSFADE_DURATION_MS = 950;
 
-const BASE_HERO_SLIDES = [
+const ELEVATION_SLIDES = [
   {
-    id: 'slide-1',
-    image: '/images/hero/hero-1.webp',
-    alt: 'Contemporary natural oak European modular kitchen with honed travertine waterfall island and integrated oven stack',
-    caption: 'Oak & Travertine Island Architecture',
+    id: 'elevation-day',
+    mode: 'day',
+    shortLabel: 'Daylight',
+    image: company.heroElevationImage || '/images/hero/elivation/optimized/day.webp',
+    alt: `${company.name} Salem showroom architectural elevation in bright daylight showcasing KRAFT HOMES, Siemens, Bosch, and Häfele signage`,
+    caption: 'Salem Experience Centre — Daylight Elevation',
+    objectPositionClass: 'object-cover object-[center_32%]',
     fallbackGradient:
       'radial-gradient(circle at 72% 32%, rgba(179, 154, 125, 0.24) 0%, rgba(36, 31, 27, 0.92) 48%, #141414 100%)',
   },
   {
-    id: 'slide-2',
-    image: '/images/hero/hero-2.webp',
-    alt: 'Matte charcoal graphite and smoked walnut handleless kitchen with monolithic stone island and architectural extraction hood',
-    caption: 'Graphite & Smoked Walnut Monolith',
+    id: 'elevation-night',
+    mode: 'night',
+    shortLabel: 'Night View',
+    image: company.heroElevationNightImage || '/images/hero/elivation/optimized/night.webp',
+    alt: `${company.name} Salem showroom illuminated architectural night elevation with glowing KH monogram and warm showroom window lighting`,
+    caption: 'Salem Experience Centre — Night Elevation',
+    objectPositionClass: 'object-cover object-center',
     fallbackGradient:
-      'linear-gradient(135deg, #141414 0%, #241F1A 45%, #3B3128 80%, #181614 100%)',
-  },
-  {
-    id: 'slide-3',
-    image: '/images/hero/hero-3.webp',
-    alt: 'Warm cashmere satin-lacquer European modular kitchen with Calacatta quartz island and built-in appliances',
-    caption: 'Warm Cashmere & Calacatta Quartz',
-    fallbackGradient:
-      'radial-gradient(circle at 68% 38%, rgba(179, 154, 125, 0.3) 0%, rgba(28, 28, 28, 0.94) 55%, #141414 100%)',
-  },
-  {
-    id: 'slide-4',
-    image: '/images/hero/hero-4.webp',
-    alt: 'Bespoke brushed stainless steel island kitchen paired with ash timber pocket-door coffee niche',
-    caption: 'Brushed Steel & Pocket-Door Atelier',
-    fallbackGradient:
-      'linear-gradient(145deg, #141414 0%, #1E1A17 38%, #342B22 72%, #141414 100%)',
+      'linear-gradient(135deg, #141414 0%, #191D28 48%, #2B241E 82%, #141414 100%)',
   },
 ];
-
-const HERO_SLIDES = company.heroElevationImage
-  ? [
-      {
-        id: 'slide-elevation',
-        image: company.heroElevationImage,
-        alt: `${company.name} Experience Centre Building Elevation in ${company.location}`,
-        caption: `${company.name} — Salem Experience Centre`,
-        fallbackGradient:
-          'linear-gradient(135deg, #141414 0%, #241F1A 45%, #3B3128 80%, #181614 100%)',
-      },
-      ...BASE_HERO_SLIDES,
-    ]
-  : BASE_HERO_SLIDES;
 
 function Hero({ revealReady = true }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -82,7 +58,7 @@ function Hero({ revealReady = true }) {
 
   const goToSlide = useCallback((nextIndex) => {
     setCurrentSlide((prev) => {
-      const normalized = (nextIndex + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const normalized = (nextIndex + ELEVATION_SLIDES.length) % ELEVATION_SLIDES.length;
       if (normalized === prev) return prev;
       setPreviousSlide(prev);
       if (fadeTimeoutRef.current) {
@@ -103,6 +79,7 @@ function Hero({ revealReady = true }) {
     goToSlide(currentSlide - 1);
   }, [currentSlide, goToSlide]);
 
+  // Automatic 3-second Day <-> Night architectural transition
   useEffect(() => {
     const intervalId = setInterval(() => {
       goToSlide(currentSlide + 1);
@@ -152,7 +129,7 @@ function Hero({ revealReady = true }) {
     return () => ctx.revert();
   }, [revealReady]);
 
-  // Subtle background parallax on scroll
+  // Subtle background parallax on desktop scroll
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -161,9 +138,9 @@ function Hero({ revealReady = true }) {
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      if (parallaxRef.current && sectionRef.current) {
+      if (parallaxRef.current && sectionRef.current && window.innerWidth >= 768) {
         gsap.to(parallaxRef.current, {
-          yPercent: 12,
+          yPercent: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -189,88 +166,170 @@ function Hero({ revealReady = true }) {
     }
   }, []);
 
+  const activeSlide = ELEVATION_SLIDES[currentSlide] || ELEVATION_SLIDES[0];
+
   return (
     <section
       id="home"
       ref={sectionRef}
       aria-label={`${company.name} Hero Showcase`}
-      className="group relative h-screen min-h-[640px] w-full overflow-hidden bg-carbon text-pure-white select-none"
+      className="group relative flex flex-col justify-between md:block md:h-screen md:min-h-[680px] w-full overflow-hidden bg-carbon text-pure-white select-none pt-20 md:pt-0 pb-14 md:pb-0"
     >
       <style>{`
-        @keyframes heroKenBurns {
-          0% {
-            transform: scale(1);
+        @keyframes elevationCycleProgress {
+          from {
+            transform: scaleX(0);
           }
-          100% {
-            transform: scale(1.08);
+          to {
+            transform: scaleX(1);
           }
         }
       `}</style>
 
-      {/* Parallax Background Slideshow */}
-      <div
-        ref={parallaxRef}
-        className="pointer-events-none absolute inset-x-0 -top-[6%] h-[112%] w-full will-change-transform"
-        aria-hidden="true"
-      >
-        {HERO_SLIDES.map((slide, index) => {
-          const isActive = index === currentSlide;
-          const isExiting = index === previousSlide;
-          const isVisible = isActive || isExiting;
-          const imageFailed = Boolean(failedImages[slide.id]);
+      {/* Building Elevation Stage: Full-width clean panorama on mobile, full-bleed parallax on desktop */}
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] shrink-0 md:aspect-auto md:absolute md:inset-0 overflow-hidden bg-carbon">
+        <div
+          ref={parallaxRef}
+          className="pointer-events-none relative h-full w-full md:absolute md:inset-x-0 md:-top-[5%] md:h-[110%] will-change-transform"
+          aria-hidden="true"
+        >
+          {ELEVATION_SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+            const isExiting = index === previousSlide;
+            const imageFailed = Boolean(failedImages[slide.id]);
 
+            return (
+              <div
+                key={slide.id}
+                style={{ transitionDuration: `${CROSSFADE_DURATION_MS}ms` }}
+                className={`absolute inset-0 transition-opacity ease-in-out ${
+                  isActive
+                    ? 'z-10 opacity-100'
+                    : isExiting
+                      ? 'z-0 opacity-0'
+                      : 'z-0 opacity-0'
+                }`}
+              >
+                <div
+                  className="relative h-full w-full"
+                  style={{ background: slide.fallbackGradient }}
+                >
+                  {!imageFailed && (
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      onError={() => handleImageError(slide.id)}
+                      loading="eager"
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                      className={`h-full w-full ${slide.objectPositionClass}`}
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Minimal Top Header Protection Scrim (preserves full daylight sky & signage brightness) */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-28 bg-gradient-to-b from-carbon/65 via-carbon/20 to-transparent md:block"
+          aria-hidden="true"
+        />
+
+        {/* Lower Courtyard Contrast Scrim (anchors hero text over courtyard without darkening building signage) */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 md:h-[52%] bg-gradient-to-t from-carbon via-carbon/80 via-[45%] to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 z-20 hidden md:block bg-gradient-to-r from-carbon/70 via-carbon/25 via-[44%] to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Mobile Elevation Mode Pill (sits cleanly on bottom-right corner of mobile elevation frame) */}
+        <div
+          role="tablist"
+          aria-label="Select showroom elevation lighting"
+          className="md:hidden absolute bottom-3 right-3 z-30 flex items-center bg-carbon/80 backdrop-blur-md border border-pure-white/20 p-1 shadow-lg"
+        >
+          {ELEVATION_SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+            const Icon = slide.mode === 'day' ? Sun : Moon;
+            return (
+              <button
+                key={`mobile-${slide.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => goToSlide(index)}
+                className={`relative flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-body font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  isActive ? 'bg-pure-white text-carbon' : 'text-pure-white/80'
+                }`}
+              >
+                <Icon className="w-3 h-3" aria-hidden="true" />
+                <span>{slide.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Top-Right Architectural Day / Night Switcher (sits in upper right sky clear of facade signage) */}
+      <div
+        role="tablist"
+        aria-label="Toggle Day and Night showroom elevation"
+        className="hidden md:flex absolute top-28 right-6 lg:right-12 z-40 items-center bg-carbon/80 backdrop-blur-md border border-pure-white/25 p-1 shadow-2xl"
+      >
+        {ELEVATION_SLIDES.map((slide, index) => {
+          const isActive = index === currentSlide;
+          const Icon = slide.mode === 'day' ? Sun : Moon;
           return (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
-                isActive ? 'z-10 opacity-100' : isExiting ? 'z-0 opacity-0' : 'z-0 opacity-0'
+            <button
+              key={`desktop-${slide.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`View ${slide.caption}`}
+              onClick={() => goToSlide(index)}
+              className={`relative overflow-hidden flex items-center gap-2 px-3.5 py-2 text-[11px] font-body font-semibold uppercase tracking-[0.16em] transition-colors duration-300 cursor-pointer ${
+                isActive
+                  ? 'bg-ivory text-carbon'
+                  : 'text-pure-white/80 hover:text-pure-white'
               }`}
             >
-              <div
-                className="relative h-full w-full will-change-transform"
-                style={{
-                  background: slide.fallbackGradient,
-                  animation: isVisible
-                    ? `heroKenBurns ${SLIDE_INTERVAL_MS + CROSSFADE_DURATION_MS}ms ease-out forwards`
-                    : 'none',
-                }}
-              >
-                {!imageFailed && (
-                  <img
-                    src={slide.image}
-                    alt={slide.alt}
-                    onError={() => handleImageError(slide.id)}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    decoding="async"
-                    className="h-full w-full object-cover object-center"
-                  />
-                )}
-              </div>
-            </div>
+              <Icon
+                className={`w-3.5 h-3.5 ${
+                  isActive
+                    ? slide.mode === 'day'
+                      ? 'text-brand-red'
+                      : 'text-carbon'
+                    : 'text-bronze'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{slide.shortLabel}</span>
+              {isActive && (
+                <span
+                  key={`timer-${currentSlide}`}
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-red origin-left"
+                  style={{
+                    animation: `elevationCycleProgress ${SLIDE_INTERVAL_MS}ms linear forwards`,
+                  }}
+                />
+              )}
+            </button>
           );
         })}
       </div>
 
-      {/* Subtle Editorial Gradient Scrim — leaves kitchen interior bright & primary */}
-      <div
-        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-carbon/80 via-carbon/20 to-carbon/25"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-carbon/55 via-carbon/10 to-transparent"
-        aria-hidden="true"
-      />
-
-      {/* Refined Architectural Brand Stamp — Top Right below Header (Ivory Plaque preserves Original Black Monogram) */}
-     
-
-      {/* Subtle Hover Navigation Arrows */}
+      {/* Subtle Hover Navigation Arrows (Desktop) */}
       <button
         type="button"
         onClick={handlePrevSlide}
-        aria-label="Previous slide"
-        className="absolute left-4 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center rounded-full border border-pure-white/20 bg-carbon/35 p-3 text-pure-white/80 backdrop-blur-md transition-all duration-300 hover:border-pure-white/50 hover:bg-carbon/60 hover:text-pure-white md:flex md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 focus:outline-none cursor-pointer"
+        aria-label="Previous elevation view"
+        className="absolute left-4 top-1/2 z-40 hidden -translate-y-1/2 items-center justify-center rounded-full border border-pure-white/20 bg-carbon/45 p-3 text-pure-white/85 backdrop-blur-md transition-all duration-300 hover:border-pure-white/60 hover:bg-carbon/75 hover:text-pure-white md:flex md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 focus:outline-none cursor-pointer"
       >
         <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
       </button>
@@ -278,35 +337,36 @@ function Hero({ revealReady = true }) {
       <button
         type="button"
         onClick={handleNextSlide}
-        aria-label="Next slide"
-        className="absolute right-4 top-1/2 z-30 hidden -translate-y-1/2 items-center justify-center rounded-full border border-pure-white/20 bg-carbon/35 p-3 text-pure-white/80 backdrop-blur-md transition-all duration-300 hover:border-pure-white/50 hover:bg-carbon/60 hover:text-pure-white md:flex md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 focus:outline-none cursor-pointer"
+        aria-label="Next elevation view"
+        className="absolute right-4 top-1/2 z-40 hidden -translate-y-1/2 items-center justify-center rounded-full border border-pure-white/20 bg-carbon/45 p-3 text-pure-white/85 backdrop-blur-md transition-all duration-300 hover:border-pure-white/60 hover:bg-carbon/75 hover:text-pure-white md:flex md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 focus:outline-none cursor-pointer"
       >
         <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
       </button>
 
-      {/* Main Content Overlay — Bottom Left */}
-      <div className="relative z-30 flex h-full w-full flex-col justify-end px-6 pb-28 sm:px-10 md:px-14 md:pb-32 lg:px-20 lg:pb-28">
-        <div ref={contentRef} className="max-w-5xl">
-          <div className="hero-reveal mb-4 flex items-center gap-3 md:mb-5">
+      {/* Main Editorial Content */}
+      <div className="pointer-events-none relative z-30 flex flex-1 md:flex-none md:h-full w-full flex-col justify-between md:justify-end px-5 pt-6 pb-8 sm:px-10 md:px-14 md:pt-0 md:pb-16 lg:px-20 lg:pb-14">
+        <div ref={contentRef} className="pointer-events-auto max-w-3xl">
+          <div className="hero-reveal mb-3 flex items-center gap-3 md:mb-3.5">
             <span className="h-px w-8 bg-bronze" aria-hidden="true" />
-            <p className="eyebrow text-ivory">
-              YOU DREAM.{' '}
-              <span className="text-brand-red font-bold">WE KRAFT.</span>
+            <p className="eyebrow inline-flex items-center gap-2 px-2.5 py-1 bg-carbon/65 backdrop-blur-sm border border-pure-white/10 text-ivory">
+              <span>{company.mantraLead.toUpperCase()}</span>
+              <span className="text-brand-red font-bold">
+                {company.mantraHighlight.toUpperCase()}
+              </span>
             </p>
           </div>
 
-          <h1 className="hero-reveal font-heading text-5xl font-light leading-[1.03] tracking-[-0.02em] text-pure-white md:text-7xl lg:text-8xl">
+          <h1 className="hero-reveal font-heading text-4xl font-light leading-[1.03] tracking-[-0.02em] text-pure-white sm:text-5xl md:text-6xl lg:text-7xl">
             Where Luxury Meets
             <br className="hidden sm:inline" /> Everyday Living.
           </h1>
 
-          <p className="hero-reveal body-text mt-5 max-w-2xl text-sm text-pure-white/85 sm:text-base md:mt-6 md:text-lg">
+          <p className="hero-reveal body-text mt-3.5 max-w-xl text-xs text-pure-white/85 sm:text-sm md:mt-4 md:text-base">
             Discover thoughtfully designed modular kitchens, premium appliances and
-            architectural hardware that transform everyday spaces into exceptional
-            living experiences.
+            architectural hardware at our Salem Experience Centre.
           </p>
 
-          <div className="hero-reveal mt-8 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-10">
+          <div className="hero-reveal mt-6 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-7 md:gap-4">
             <a
               href={collectionsHref}
               onClick={(e) => {
@@ -316,7 +376,7 @@ function Hero({ revealReady = true }) {
               ref={primaryMagnetic.ref}
               onMouseMove={primaryMagnetic.onMouseMove}
               onMouseLeave={primaryMagnetic.onMouseLeave}
-              className="magnetic-btn group/btn inline-flex items-center justify-center gap-3 bg-brand-red px-8 py-4 font-body text-xs font-semibold uppercase tracking-[0.16em] text-pure-white transition-colors duration-300 hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
+              className="magnetic-btn group/btn inline-flex items-center justify-center gap-3 bg-brand-red px-7 py-3.5 md:px-8 md:py-4 font-body text-xs font-semibold uppercase tracking-[0.16em] text-pure-white transition-colors duration-300 hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
             >
               <span>Explore Our Collections</span>
               <ArrowRight
@@ -335,7 +395,7 @@ function Hero({ revealReady = true }) {
               ref={secondaryMagnetic.ref}
               onMouseMove={secondaryMagnetic.onMouseMove}
               onMouseLeave={secondaryMagnetic.onMouseLeave}
-              className="magnetic-btn inline-flex items-center justify-center border border-pure-white/55 bg-carbon/30 px-8 py-4 font-body text-xs font-semibold uppercase tracking-[0.16em] text-pure-white backdrop-blur-sm transition-all duration-300 hover:border-pure-white hover:bg-pure-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
+              className="magnetic-btn inline-flex items-center justify-center border border-pure-white/55 bg-carbon/45 px-7 py-3.5 md:px-8 md:py-4 font-body text-xs font-semibold uppercase tracking-[0.16em] text-pure-white backdrop-blur-sm transition-all duration-300 hover:border-pure-white hover:bg-pure-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
             >
               Book a Free Consultation
             </a>
@@ -343,16 +403,15 @@ function Hero({ revealReady = true }) {
         </div>
       </div>
 
-      {/* Bottom Controls: Collection Indicator, Scroll Cue, Slide Dots */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-14 z-30 flex items-center justify-between px-6 sm:px-10 md:px-14 lg:bottom-8 lg:pl-20 lg:pr-36">
-        {/* Slide Label: compact 01 / 04 on tablet, full caption on desktop (1024px+) */}
-        <div className="hidden items-center gap-3 text-xs tracking-[0.18em] text-pure-white/75 uppercase md:flex">
+      {/* Bottom Controls: Elevation Indicator, Scroll Cue, Day/Night Dots */}
+      <div className="pointer-events-none relative md:absolute inset-x-0 z-30 flex items-center justify-between px-5 sm:px-10 md:px-14 md:bottom-6 lg:bottom-6 lg:pl-20 lg:pr-36">
+        <div className="hidden items-center gap-3 text-xs tracking-[0.18em] text-pure-white/80 uppercase md:flex">
           <span className="font-body font-medium text-pure-white">
             0{currentSlide + 1}
           </span>
           <span className="h-px w-4 bg-pure-white/35" aria-hidden="true" />
-          <span className="font-body lg:hidden">0{HERO_SLIDES.length}</span>
-          <span className="hidden font-body lg:inline">{HERO_SLIDES[currentSlide].caption}</span>
+          <span className="font-body lg:hidden">0{ELEVATION_SLIDES.length}</span>
+          <span className="hidden font-body lg:inline">{activeSlide.caption}</span>
         </div>
 
         {/* Center Animated Scroll Indicator */}
@@ -376,11 +435,11 @@ function Hero({ revealReady = true }) {
 
         {/* Slide Indicator Dots */}
         <div
-          className="pointer-events-auto flex items-center gap-2.5"
+          className="pointer-events-auto hidden md:flex items-center gap-2.5"
           role="tablist"
-          aria-label="Hero slides"
+          aria-label="Elevation views"
         >
-          {HERO_SLIDES.map((slide, index) => {
+          {ELEVATION_SLIDES.map((slide, index) => {
             const isActive = index === currentSlide;
             return (
               <button
@@ -388,7 +447,7 @@ function Hero({ revealReady = true }) {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Show slide ${index + 1}: ${slide.caption}`}
+                aria-label={`Show ${slide.caption}`}
                 onClick={() => goToSlide(index)}
                 className="group/dot relative flex h-5 items-center justify-center p-1 focus:outline-none cursor-pointer"
               >

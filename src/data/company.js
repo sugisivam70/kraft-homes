@@ -10,9 +10,9 @@ export const company = {
   parent: 'Sri Lakshmi Groups',
   location: 'Salem, Tamil Nadu',
 
-  // Drop actual showroom building elevation photograph at /images/hero/company-elevation.webp
-  // and reference here when supplied to activate it as the primary Hero visual.
-  heroElevationImage: '',
+  // Actual Salem showroom building elevation photographs (Day & Night)
+  heroElevationImage: '/images/hero/elivation/optimized/day.webp',
+  heroElevationNightImage: '/images/hero/elivation/optimized/night.webp',
 
   logos: {
     original: '/logo/kraft-homes-logo.png',

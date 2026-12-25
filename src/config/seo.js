@@ -5,7 +5,7 @@ export const seo = {
   description:
     'Discover premium modular kitchens, wardrobes, kitchen appliances, quartz surfaces and architectural hardware at Kraft Homes, Salem. Book your personalized consultation today.',
   url: 'https://krafthomes.in',
-  image: '/images/hero/hero-1.webp',
+  image: '/images/hero/elivation/optimized/day.webp',
   locale: 'en_IN',
   siteName: 'Kraft Homes',
 };
@@ -40,7 +40,7 @@ export const localBusinessSchema = {
     'https://www.youtube.com/@krafthomes_salem',
   ],
   priceRange: '₹₹₹',
-  image: '/images/hero/hero-1.webp',
+  image: '/images/hero/elivation/optimized/day.webp',
 };
 
 export const organizationSchema = {
